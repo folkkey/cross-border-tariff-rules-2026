@@ -1,0 +1,102 @@
+{
+  "schema_version": "2026.12",
+  "jurisdiction": "EU",
+  "currency": "EUR",
+  "customs_valuation_method": "CIF",
+  "low_value_intrinsic_threshold_eur": 150,
+  "threshold_basis": "Intrinsic goods value excluding separately stated shipping and insurance",
+  "milestones": [
+    {
+      "effective_date": "2021-07-01",
+      "phase": "LEGACY_IOSS_150",
+      "code": "EU_LEGACY_150_EXEMPT",
+      "legal_ref": "Council Regulation (EC) No 1186/2009 Art. 23 & EU VAT Directive (IOSS)",
+      "summary": "Consignments <= EUR 150 intrinsic value exempt from customs duty; Import VAT due via IOSS or at import."
+    },
+    {
+      "effective_date": "2026-07-01",
+      "phase": "INTERIM_FLAT_DUTY",
+      "code": "EU_2026_FLAT_DUTY_3EUR",
+      "legal_ref": "EU Customs Reform Interim Measure (2026-07-01)",
+      "flat_duty_per_distinct_hs_subheading_eur": 3.0,
+      "applies_to_intrinsic_eur_lte": 150,
+      "summary": "Abolition of EUR 150 customs duty exemption; replaced by interim EUR 3.00 flat duty per distinct HS subheading/item line on non-EU consignments <= EUR 150."
+    },
+    {
+      "effective_date": "2026-11-01",
+      "phase": "UNION_HANDLING_FEE",
+      "code": "EU_2026_UHF",
+      "legal_ref": "EU Customs Reform Handling Fee (2026-11-01)",
+      "direct_non_eu_parcel_uhf_eur": 2.0,
+      "eu_warehouse_dispatched_uhf_eur": 0.5,
+      "applies_to_intrinsic_eur_lte": 150,
+      "summary": "Introduction of Union Handling Fee (UHF): EUR 2.00 per direct non-EU parcel vs EUR 0.50 reduced rate for parcels dispatched via an EU customs warehouse."
+    },
+    {
+      "effective_date": "2028-07-01",
+      "phase": "FULL_AD_VALOREM_UNCAPPED_IOSS",
+      "code": "EU_2028_FULL_AD_VALOREM_NO_IOSS_CAP",
+      "legal_ref": "EU Customs Data Hub & Customs Reform (2028-07-01)",
+      "ioss_cap_removed": true,
+      "summary": "Interim EUR 3.00 flat duty replaced by full TARIC ad valorem duties on all consignments; EUR 150 IOSS ceiling eliminated for B2C; UHF continues."
+    }
+  ],
+  "vat_taxable_base_formula": "CIF + Customs Duty (Flat or Ad Valorem + Additional Tariff) + Union Handling Fee (EU VAT Directive Art. 85-86)",
+  "default_dap_carrier_fees_eur": {
+    "courier": 12.0,
+    "postal": 6.0
+  },
+  "intra_eu_single_market": {
+    "customs_duty_eur": 0,
+    "uhf_eur": 0,
+    "legal_ref": "Union Customs Code (EU) No 952/2013",
+    "note": "Intra-EU shipments incur no customs duty or UHF; domestic or EU OSS VAT applies."
+  },
+  "member_state_vat_rates_2026": [
+    { "code": "AT", "name": "Austria", "standard_vat": 0.2, "reduced_food_vat": 0.1, "reduced_book_vat": 0.1 },
+    { "code": "BE", "name": "Belgium", "standard_vat": 0.21, "reduced_food_vat": 0.06, "reduced_book_vat": 0.06 },
+    { "code": "BG", "name": "Bulgaria", "standard_vat": 0.2, "reduced_food_vat": 0.2, "reduced_book_vat": 0.09 },
+    { "code": "HR", "name": "Croatia", "standard_vat": 0.25, "reduced_food_vat": 0.13, "reduced_book_vat": 0.05 },
+    { "code": "CY", "name": "Cyprus", "standard_vat": 0.19, "reduced_food_vat": 0.05, "reduced_book_vat": 0.05 },
+    { "code": "CZ", "name": "Czechia", "standard_vat": 0.21, "reduced_food_vat": 0.12, "reduced_book_vat": 0.0 },
+    { "code": "DK", "name": "Denmark", "standard_vat": 0.25, "reduced_food_vat": 0.25, "reduced_book_vat": 0.25 },
+    { "code": "EE", "name": "Estonia", "standard_vat": 0.24, "reduced_food_vat": 0.24, "reduced_book_vat": 0.09 },
+    { "code": "FI", "name": "Finland", "standard_vat": 0.255, "reduced_food_vat": 0.14, "reduced_book_vat": 0.1 },
+    { "code": "FR", "name": "France", "standard_vat": 0.2, "reduced_food_vat": 0.055, "reduced_book_vat": 0.055 },
+    { "code": "DE", "name": "Germany", "standard_vat": 0.19, "reduced_food_vat": 0.07, "reduced_book_vat": 0.07 },
+    { "code": "GR", "name": "Greece", "standard_vat": 0.24, "reduced_food_vat": 0.13, "reduced_book_vat": 0.06 },
+    { "code": "HU", "name": "Hungary", "standard_vat": 0.27, "reduced_food_vat": 0.18, "reduced_book_vat": 0.05 },
+    { "code": "IE", "name": "Ireland", "standard_vat": 0.23, "reduced_food_vat": 0.0, "reduced_book_vat": 0.0 },
+    { "code": "IT", "name": "Italy", "standard_vat": 0.22, "reduced_food_vat": 0.1, "reduced_book_vat": 0.04 },
+    { "code": "LV", "name": "Latvia", "standard_vat": 0.21, "reduced_food_vat": 0.12, "reduced_book_vat": 0.05 },
+    { "code": "LT", "name": "Lithuania", "standard_vat": 0.21, "reduced_food_vat": 0.21, "reduced_book_vat": 0.09 },
+    { "code": "LU", "name": "Luxembourg", "standard_vat": 0.17, "reduced_food_vat": 0.03, "reduced_book_vat": 0.03 },
+    { "code": "MT", "name": "Malta", "standard_vat": 0.18, "reduced_food_vat": 0.0, "reduced_book_vat": 0.05 },
+    { "code": "NL", "name": "Netherlands", "standard_vat": 0.21, "reduced_food_vat": 0.09, "reduced_book_vat": 0.09 },
+    { "code": "PL", "name": "Poland", "standard_vat": 0.23, "reduced_food_vat": 0.05, "reduced_book_vat": 0.05 },
+    { "code": "PT", "name": "Portugal", "standard_vat": 0.23, "reduced_food_vat": 0.06, "reduced_book_vat": 0.06 },
+    { "code": "RO", "name": "Romania", "standard_vat": 0.19, "reduced_food_vat": 0.09, "reduced_book_vat": 0.05 },
+    { "code": "SK", "name": "Slovakia", "standard_vat": 0.23, "reduced_food_vat": 0.19, "reduced_book_vat": 0.05 },
+    { "code": "SI", "name": "Slovenia", "standard_vat": 0.22, "reduced_food_vat": 0.095, "reduced_book_vat": 0.05 },
+    { "code": "ES", "name": "Spain", "standard_vat": 0.21, "reduced_food_vat": 0.1, "reduced_book_vat": 0.04 },
+    { "code": "SE", "name": "Sweden", "standard_vat": 0.25, "reduced_food_vat": 0.12, "reduced_book_vat": 0.06 }
+  ],
+  "indicative_mfn_rates_over_150_eur": [
+    { "category_id": "apparel_woven", "hs_prefix": "6205", "eu_mfn_rate": 0.12 },
+    { "category_id": "apparel_knit", "hs_prefix": "6109", "eu_mfn_rate": 0.12 },
+    { "category_id": "leather_bags", "hs_prefix": "4202", "eu_mfn_rate": 0.03 },
+    { "category_id": "leather_footwear", "hs_prefix": "6403", "eu_mfn_rate": 0.08 },
+    { "category_id": "sneakers_textile", "hs_prefix": "6404", "eu_mfn_rate": 0.169 },
+    { "category_id": "consumer_electronics", "hs_prefix": "8517", "eu_mfn_rate": 0.0 },
+    { "category_id": "cosmetics_skincare", "hs_prefix": "3304", "eu_mfn_rate": 0.0 },
+    { "category_id": "toys_games", "hs_prefix": "9503", "eu_mfn_rate": 0.047 },
+    { "category_id": "home_kitchen", "hs_prefix": "7323", "eu_mfn_rate": 0.032 },
+    { "category_id": "watches_jewelry", "hs_prefix": "7117", "eu_mfn_rate": 0.04 },
+    { "category_id": "supplements_food", "hs_prefix": "2106", "eu_mfn_rate": 0.128 },
+    { "category_id": "books_printed", "hs_prefix": "4901", "eu_mfn_rate": 0.0 },
+    { "category_id": "auto_parts", "hs_prefix": "8708", "eu_mfn_rate": 0.045 },
+    { "category_id": "sporting_goods", "hs_prefix": "9506", "eu_mfn_rate": 0.027 }
+  ],
+  "interactive_calculator": "https://dutymeter.com/ioss-calculator/",
+  "disclaimer": "Informational planning reference based on 2026-2028 EU Customs Reform milestones and EU TARIC base MFN rates. Does not constitute legal or customs advice."
+}

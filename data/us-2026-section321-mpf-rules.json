@@ -1,0 +1,80 @@
+{
+  "schema_version": "2026.12",
+  "jurisdiction": "US",
+  "currency": "USD",
+  "customs_valuation_method": "FOB",
+  "valuation_note": "US assesses customs duties on FOB transaction value (goods value excluding international freight and insurance).",
+  "legacy_section_321_threshold_usd": 800,
+  "active_de_minimis_threshold_usd": 0,
+  "federal_import_vat_rate": 0.0,
+  "state_sales_tax_note": "No federal import VAT; destination state sales tax (0%-10%+) depends on economic nexus or marketplace facilitator laws.",
+  "milestones": [
+    {
+      "effective_date": "2025-05-02",
+      "code": "US_EO_14256_CN_HK_SUSPENSION",
+      "legal_ref": "Executive Order 14256",
+      "scope": ["CN", "HK"],
+      "summary": "Section 321 ($800) de minimis terminated for shipments of China and Hong Kong origin."
+    },
+    {
+      "effective_date": "2025-08-29",
+      "code": "US_EO_14324_GLOBAL_SUSPENSION",
+      "legal_ref": "Executive Order 14324",
+      "scope": ["GLOBAL"],
+      "summary": "Global suspension of Section 321 ($800) de minimis; all international parcels require HTS classification and applicable duties."
+    },
+    {
+      "effective_date": "2026-06-24",
+      "code": "US_CBP_IFR_2026_EXTENSION",
+      "legal_ref": "CBP Interim Final Rule (2026-06-24)",
+      "scope": ["GLOBAL"],
+      "summary": "CBP Interim Final Rule extends global Section 321 suspension indefinitely with formal/informal HTS duty collection."
+    },
+    {
+      "effective_date": "2027-01-20",
+      "code": "US_POSTAL_2027_MANDATE",
+      "legal_ref": "CBP IFR Postal Transition (2027-01-20)",
+      "scope": ["POSTAL"],
+      "summary": "International postal parcels must provide universal electronic advance HTS data and settle ad valorem duties."
+    },
+    {
+      "effective_date": "2027-07-01",
+      "code": "US_SEC_321_STATUTORY_REPEAL",
+      "legal_ref": "19 U.S.C. § 1321 Statutory Repeal (2027-07-01)",
+      "scope": ["GLOBAL"],
+      "summary": "Permanent statutory repeal of commercial Section 321 ($800) de minimis threshold."
+    }
+  ],
+  "merchandise_processing_fee_mpf": {
+    "legal_ref": "19 CFR § 24.23 & 19 CFR § 24.22(f)",
+    "formal_entry_threshold_usd": 2500,
+    "informal_entry_automated_usd": 2.62,
+    "dutiable_postal_processing_fee_usd": 7.2,
+    "formal_entry_ad_valorem_rate": 0.003464,
+    "formal_entry_min_usd": 32.71,
+    "formal_entry_max_usd": 634.62
+  },
+  "default_dap_carrier_fees_usd": {
+    "courier": 14.0,
+    "postal": 8.55
+  },
+  "additional_tariff_warning": "Base MFN rates exclude origin-specific Section 301, Section 232, IEEPA/reciprocal, or AD/CVD duties (often 7.5%-25%+ for CN/HK origin).",
+  "indicative_base_mfn_rates": [
+    { "category_id": "apparel_woven", "hs_prefix": "6205", "us_mfn_rate": 0.165 },
+    { "category_id": "apparel_knit", "hs_prefix": "6109", "us_mfn_rate": 0.165 },
+    { "category_id": "leather_bags", "hs_prefix": "4202", "us_mfn_rate": 0.09 },
+    { "category_id": "leather_footwear", "hs_prefix": "6403", "us_mfn_rate": 0.085 },
+    { "category_id": "sneakers_textile", "hs_prefix": "6404", "us_mfn_rate": 0.2 },
+    { "category_id": "consumer_electronics", "hs_prefix": "8517", "us_mfn_rate": 0.0 },
+    { "category_id": "cosmetics_skincare", "hs_prefix": "3304", "us_mfn_rate": 0.0 },
+    { "category_id": "toys_games", "hs_prefix": "9503", "us_mfn_rate": 0.0 },
+    { "category_id": "home_kitchen", "hs_prefix": "7323", "us_mfn_rate": 0.034 },
+    { "category_id": "watches_jewelry", "hs_prefix": "7117", "us_mfn_rate": 0.11 },
+    { "category_id": "supplements_food", "hs_prefix": "2106", "us_mfn_rate": 0.064 },
+    { "category_id": "books_printed", "hs_prefix": "4901", "us_mfn_rate": 0.0 },
+    { "category_id": "auto_parts", "hs_prefix": "8708", "us_mfn_rate": 0.025 },
+    { "category_id": "sporting_goods", "hs_prefix": "9506", "us_mfn_rate": 0.046 }
+  ],
+  "interactive_calculator": "https://dutymeter.com/us-section-321-calculator/",
+  "disclaimer": "Informational planning reference based on USITC HTS base MFN rates and 2025-2027 CBP Section 321 rules. Does not constitute legal or customs advice."
+}
