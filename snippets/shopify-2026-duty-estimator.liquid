@@ -1,0 +1,52 @@
+{%- comment -%}
+  DutyMeter 2026-2027 Import Duty, VAT & Landed Cost Estimator — Shopify Custom Liquid Block
+  -----------------------------------------------------------------------------------------
+  How to install (zero app fees, zero blocking JS, zero API keys):
+    1. Shopify Admin -> Online Store -> Themes -> Customize
+    2. Open your "Default product" template (or International Shipping page)
+    3. Click "Add block" -> "Custom Liquid" and paste this snippet
+    4. Adjust the defaults below (dm_origin, dm_default_dest, dm_default_cat, dm_incoterm, dm_theme)
+
+  Optional per-product Shopify Metafields (Settings -> Custom data -> Products):
+    - custom.country_of_origin  (2-letter ISO code, e.g. CN, VN, IT, JP, US)
+    - custom.duty_category      (DutyMeter slug: apparel_knit, apparel_woven, leather_bags,
+                                 leather_footwear, sneakers_textile, consumer_electronics,
+                                 cosmetics_skincare, toys_games, home_kitchen, watches_jewelry,
+                                 supplements_food, books_printed, auto_parts, sporting_goods)
+
+  Customize & preview live: https://dutymeter.com/free-duty-widget/
+  Disclaimer: Non-binding 2026-2027 indicative planning estimates (base MFN + statutory fees + VAT/JCT).
+{%- endcomment -%}
+
+{%- assign dm_origin = product.metafields.custom.country_of_origin.value | default: product.metafields.custom.country_of_origin | default: 'CN' | upcase | strip -%}
+{%- assign dm_default_dest = 'US' -%}
+{%- assign dm_dest = localization.country.iso_code | default: dm_default_dest | upcase | strip -%}
+{%- assign dm_default_cat = 'apparel_knit' -%}
+{%- assign dm_cat = product.metafields.custom.duty_category.value | default: product.metafields.custom.duty_category | default: dm_default_cat | strip -%}
+{%- assign dm_price_cents = product.selected_or_first_available_variant.price | default: product.price | default: 4800 -%}
+{%- assign dm_price = dm_price_cents | divided_by: 100.0 -%}
+{%- assign dm_currency = cart.currency.iso_code | default: shop.currency | default: 'USD' | upcase | strip -%}
+{%- assign dm_incoterm = 'DDP' -%}
+{%- assign dm_theme = 'light' -%}
+{%- assign dm_shipping = 10 -%}
+
+<div class="dutymeter-embed-wrapper" style="margin: 18px 0;">
+  <iframe
+    src="https://dutymeter.com/embed/?origin={{ dm_origin | url_param_escape }}&dest={{ dm_dest | url_param_escape }}&category={{ dm_cat | url_param_escape }}&price={{ dm_price }}&ship={{ dm_shipping }}&currency={{ dm_currency | url_param_escape }}&incoterm={{ dm_incoterm | url_param_escape }}&theme={{ dm_theme | url_param_escape }}"
+    title="2026-2027 Import Duty, VAT & Landed Cost Estimator"
+    width="100%"
+    height="620"
+    style="width: 100%; max-width: 100%; height: 620px; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;"
+    loading="lazy"
+    referrerpolicy="strict-origin-when-cross-origin"
+  ></iframe>
+  <p style="margin: 6px 0 0; font-size: 12px; line-height: 1.4; color: #64748b; text-align: right;">
+    Indicative 2026–2027 customs estimate ·
+    <a
+      href="https://dutymeter.com/free-duty-widget/"
+      target="_blank"
+      rel="noopener"
+      style="color: inherit; text-decoration: underline;"
+    >Free Shopify Duty Widget by DutyMeter</a>
+  </p>
+</div>
