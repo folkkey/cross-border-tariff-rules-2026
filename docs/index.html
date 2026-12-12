@@ -58,6 +58,22 @@
     }
     .container { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
     .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .svg-badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 18px; }
+    .svg-badge-row a { display: inline-flex; text-decoration: none; }
+    .svg-badge-row img { height: 24px; width: auto; border-radius: 4px; display: block; }
+    .lang-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .lang-pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid #bfdbfe;
+    }
+    .lang-pill:hover { background: #dbeafe; }
     .badge {
       display: inline-block;
       font-size: 12px;
@@ -224,15 +240,20 @@
   <header>
     <div class="container">
       <div class="badge-row">
-        <span class="badge">Release v2026.12.3</span>
+        <span class="badge">Release v2026.12.4</span>
         <span class="badge">MIT Open Data</span>
         <span class="badge">Big-6 Markets: US · EU-27 · UK · CA · AU · JP</span>
-        <span class="badge">14 HS Chapters · China+1 CLI</span>
+        <span class="badge">14 HS Chapters · 340+ SKU HS Finder · MCP v1.1.0</span>
       </div>
       <h1>2026 Cross-Border Tariff Rules Open Dataset</h1>
       <p class="lead">
         Machine-readable JSON rulesets, native Shopify / WooCommerce / Etsy CSV templates, and zero-dependency Python 3 helpers modeling the 2026–2027 de minimis, VAT/GST, and China+1 supplier sourcing rules across the Big-6 markets: United States, European Union (27), United Kingdom, Canada, Australia, and Japan.
       </p>
+      <div class="svg-badge-row" aria-label="Live DutyMeter 2026 rule badges">
+        <a href="https://dutymeter.com/ioss-calculator/" rel="noopener"><img src="https://dutymeter.com/badges/eu-2026-rules.svg" alt="EU 2026 Tariff Rules (€3/HS + €2 UHF)" /></a>
+        <a href="https://dutymeter.com/us-section-321-calculator/" rel="noopener"><img src="https://dutymeter.com/badges/us-sec321-2026.svg" alt="US Section 321 Repeal & CBP MPF 2026" /></a>
+        <a href="https://dutymeter.com/" rel="noopener"><img src="https://dutymeter.com/badges/dutymeter-powered.svg" alt="Powered by DutyMeter" /></a>
+      </div>
       <div class="header-actions">
         <a class="btn btn-primary" href="#downloads">Download JSON &amp; CSV Templates</a>
         <a class="btn btn-secondary" href="https://dutymeter.com/supplier-origin-tariff-comparison/" rel="noopener">Compare China+1 Origins</a>
@@ -252,7 +273,8 @@
         <li><a href="#jp-rule">Japan 60% Rule</a></li>
         <li><a href="#live-preview">Live Calculator Preview</a></li>
         <li><a href="#downloads">JSON &amp; CSV Downloads</a></li>
-        <li><a href="#calculators">Interactive Calculators</a></li>
+        <li><a href="#tools-multilingual">2026 Tools &amp; HS Finders</a></li>
+        <li><a href="#calculators">More Calculators</a></li>
       </ul>
     </div>
   </nav>
@@ -775,8 +797,69 @@ python3 snippets/eu-multi-hs-mpf-quickcheck.py --eu-value 95 --eu-hs-lines 3 --e
 python3 snippets/woocommerce-csv-audit-helper.py templates/etsy-listings-sample.csv --strict</code></pre>
     </section>
 
+    <section id="tools-multilingual" aria-labelledby="tools-multilingual-heading">
+      <h2 id="tools-multilingual-heading">7. Interactive 2026 Tools, Multilingual HS Finders &amp; MCP Server</h2>
+      <p>
+        Explore our newest 2026 interactive calculators, 5-language 340+ SKU HS Code Finders, global 32-market de minimis matrix, and zero-LLM AI/MCP integrations — all running 100% locally in browser RAM or local Python.
+      </p>
+      <div class="card-grid">
+        <article class="card">
+          <div>
+            <h3>Interactive HS Code Finder (340+ SKUs · 5 Languages)</h3>
+            <p>Instant browser-RAM product-name &amp; HS-prefix lookup with Big-6 MFN rates and EU €3/HS, US Sec 301 &amp; JP 60% exclusion flags.</p>
+            <div class="lang-pills">
+              <a class="lang-pill" href="https://dutymeter.com/hs-code-chapter-finder/" rel="noopener">EN</a>
+              <a class="lang-pill" href="https://dutymeter.com/de/hs-code-finder/" rel="noopener">DE Deutsch</a>
+              <a class="lang-pill" href="https://dutymeter.com/fr/recherche-code-hs/" rel="noopener">FR Français</a>
+              <a class="lang-pill" href="https://dutymeter.com/es/buscador-codigo-hs/" rel="noopener">ES Español</a>
+              <a class="lang-pill" href="https://dutymeter.com/ja/hs-code-finder/" rel="noopener">JA 日本語</a>
+            </div>
+          </div>
+          <a class="card-link" href="https://dutymeter.com/hs-code-chapter-finder/" rel="noopener">Open HS Code Chapter Finder →</a>
+        </article>
+        <article class="card">
+          <div>
+            <h3>De Minimis Thresholds 2026 (32 Markets)</h3>
+            <p>Filterable 2026 duty &amp; VAT/GST exemption table across US, EU-27, UK, CA, AU, JP &amp; more with open JSON export.</p>
+          </div>
+          <a class="card-link" href="https://dutymeter.com/de-minimis-thresholds-2026/" rel="noopener">Open 32-Market Matrix →</a>
+        </article>
+        <article class="card">
+          <div>
+            <h3>Tariff Repricing &amp; Margin Recovery Calculator</h3>
+            <p>Compute exact DDP retail price adjustments and break-even CPA recovery under 2026 US Sec 321 &amp; EU €3+€2 UHF shocks.</p>
+          </div>
+          <a class="card-link" href="https://dutymeter.com/tariff-repricing-margin-calculator/" rel="noopener">Open Repricing Calculator →</a>
+        </article>
+        <article class="card">
+          <div>
+            <h3>Air vs. Sea Freight Landed Cost Calculator</h3>
+            <p>Compare express courier air vs. ocean LCL/FCL landed cost including CIF VAT cascading, US formal MPF &amp; 0.125% HMF.</p>
+          </div>
+          <a class="card-link" href="https://dutymeter.com/air-vs-sea-freight-landed-cost-calculator/" rel="noopener">Open Air vs. Sea Calculator →</a>
+        </article>
+        <article class="card">
+          <div>
+            <h3>Incoterms 2026 Cost-Split Calculator</h3>
+            <p>Visual EXW, FOB, CIF, DAP, and DDP buyer/seller obligation split across US formal entry and EU IOSS cliffs.</p>
+          </div>
+          <a class="card-link" href="https://dutymeter.com/incoterms-2026-cost-split-calculator/" rel="noopener">Open Incoterms 2026 Split →</a>
+        </article>
+        <article class="card">
+          <div>
+            <h3>LLM Spec (<code>/llms.txt</code>) &amp; PyPI <code>dutymeter-mcp</code> v1.1.0</h3>
+            <p>Integrate deterministic 2026–2027 tariff rules into Claude, Cursor, or Python agents with zero runtime LLM cost.</p>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a class="card-link" href="https://dutymeter.com/llms.txt" rel="noopener">Read /llms.txt →</a>
+            <a class="card-link" href="https://pypi.org/project/dutymeter-mcp/1.1.0/" rel="noopener">PyPI dutymeter-mcp →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section id="calculators" aria-labelledby="calc-heading">
-      <h2 id="calc-heading">7. Free Interactive 2026–2027 DutyMeter Calculators</h2>
+      <h2 id="calc-heading">8. More Free Interactive 2026–2027 DutyMeter Calculators</h2>
       <p>
         Need interactive margin simulation, China+1 sourcing comparisons, multi-SKU repricing, or Big-6 market DDP breakdowns? Every tool below executes deterministically inside your browser with zero account signup and zero server uploads.
       </p>
@@ -859,11 +942,12 @@ python3 snippets/woocommerce-csv-audit-helper.py templates/etsy-listings-sample.
     <div class="container">
       <div class="footer-links">
         <a href="https://github.com/folkkey/cross-border-tariff-rules-2026" rel="noopener">GitHub Repository</a>
-        <a href="https://github.com/folkkey/cross-border-tariff-rules-2026/releases/tag/v2026.12.3" rel="noopener">Release v2026.12.3</a>
+        <a href="https://github.com/folkkey/cross-border-tariff-rules-2026/releases/tag/v2026.12.4" rel="noopener">Release v2026.12.4</a>
         <a href="https://dutymeter.com/" rel="noopener">DutyMeter.com</a>
-        <a href="https://dutymeter.com/supplier-origin-tariff-comparison/" rel="noopener">Origin Comparator</a>
-        <a href="https://dutymeter.com/bulk-csv/" rel="noopener">Bulk CSV Simulator</a>
-        <a href="https://dutymeter.com/free-duty-widget/" rel="noopener">Free Duty Widget</a>
+        <a href="https://dutymeter.com/hs-code-chapter-finder/" rel="noopener">HS Code Finder</a>
+        <a href="https://dutymeter.com/de-minimis-thresholds-2026/" rel="noopener">De Minimis 2026</a>
+        <a href="https://dutymeter.com/llms.txt" rel="noopener">llms.txt</a>
+        <a href="https://pypi.org/project/dutymeter-mcp/1.1.0/" rel="noopener">dutymeter-mcp v1.1.0</a>
       </div>
       <div>Maintained as MIT open data by <a href="https://dutymeter.com/" rel="noopener">DutyMeter</a> · Zero cookies · Zero server-side tracking.</div>
     </div>

@@ -1,5 +1,11 @@
 # Cross-Border Tariff Rules 2026–2027 (Open JSON Dataset, CSV Templates & Python CLI Helpers)
 
+<p>
+  <a href="https://dutymeter.com/ioss-calculator/"><img src="https://dutymeter.com/badges/eu-2026-rules.svg" alt="EU 2026 Tariff Rules (€3/HS + €2 UHF)" /></a>
+  <a href="https://dutymeter.com/us-section-321-calculator/"><img src="https://dutymeter.com/badges/us-sec321-2026.svg" alt="US Section 321 Repeal & CBP MPF 2026" /></a>
+  <a href="https://dutymeter.com/"><img src="https://dutymeter.com/badges/dutymeter-powered.svg" alt="Powered by DutyMeter" /></a>
+</p>
+
 > **Live Open-Data Reference & Interactive Preview:** [https://folkkey.github.io/cross-border-tariff-rules-2026/](https://folkkey.github.io/cross-border-tariff-rules-2026/)
 
 Machine-readable JSON rulesets, native **Shopify / WooCommerce / Etsy** product catalog CSV templates, zero-dependency **Python 3** calculators & pre-audit helpers, and a drop-in **Shopify Custom Liquid** duty widget snippet modeling the **2026–2027 global de minimis & low-value parcel tariff rules** across the **Big-6 Cross-Border E-Commerce Markets**: **United States**, **European Union (27 Member States)**, **United Kingdom**, **Canada**, **Australia**, and **Japan**.
@@ -105,6 +111,20 @@ Reduce international checkout abandonment by showing shoppers live estimated imp
 ```
 
 Customize origin, destination, HS category, theme, and WooCommerce/Webflow embed code at **[https://dutymeter.com/free-duty-widget/](https://dutymeter.com/free-duty-widget/)**.
+
+---
+
+## Interactive 2026 Tools & Multilingual HS Finders
+
+Every tool below runs **100% client-side in browser RAM** (zero account signup, zero COGS upload, deterministic 2026–2027 formulas) — plus machine-readable LLM/MCP endpoints for AI workflows:
+
+- **[Interactive HS Code Product & Chapter Finder — 340+ SKUs (`/hs-code-chapter-finder/`)](https://dutymeter.com/hs-code-chapter-finder/)** — Instant product-name & HS-prefix lookup with Big-6 MFN rates and 2026 rule flags (`EU €3/HS`, `US Sec 301`, `JP ¥10k/60% Excluded`).
+  - **Multilingual Native HS Finders:** [Deutsch (`/de/hs-code-finder/`)](https://dutymeter.com/de/hs-code-finder/) · [Français (`/fr/recherche-code-hs/`)](https://dutymeter.com/fr/recherche-code-hs/) · [Español (`/es/buscador-codigo-hs/`)](https://dutymeter.com/es/buscador-codigo-hs/) · [日本語 (`/ja/hs-code-finder/`)](https://dutymeter.com/ja/hs-code-finder/)
+- **[Global 32-Market De Minimis Thresholds Matrix 2026 (`/de-minimis-thresholds-2026/`)](https://dutymeter.com/de-minimis-thresholds-2026/)** — Filterable 2026 duty & VAT/GST thresholds across US, EU-27, UK, CA, AU, JP & more (also exposed as raw JSON at [`/data/de-minimis-32-markets.json`](https://dutymeter.com/data/de-minimis-32-markets.json)).
+- **[Tariff Repricing & Margin Recovery Calculator (`/tariff-repricing-margin-calculator/`)](https://dutymeter.com/tariff-repricing-margin-calculator/)** — Compute exact DDP retail price increases and break-even CPA recovery under 2026 US Sec 321 & EU €3+€2 UHF shocks.
+- **[Air vs. Sea Freight Landed Cost Calculator (`/air-vs-sea-freight-landed-cost-calculator/`)](https://dutymeter.com/air-vs-sea-freight-landed-cost-calculator/)** — Compare express air courier vs. ocean LCL/FCL landed cost including CIF VAT cascading, US formal MPF (`0.3464%`) & HMF (`0.125%`).
+- **[Incoterms 2026 Cost-Split Calculator (`/incoterms-2026-cost-split-calculator/`)](https://dutymeter.com/incoterms-2026-cost-split-calculator/)** — Model EXW, FOB, CIF, DAP, and DDP buyer/seller cost obligations across 2026 customs cliffs.
+- **[AI Agent & LLM Open Spec (`/llms.txt`)](https://dutymeter.com/llms.txt)** & **[`dutymeter-mcp` v1.1.0 on PyPI](https://pypi.org/project/dutymeter-mcp/1.1.0/)** — Connect deterministic 2026–2027 tariff calculation directly into Claude Desktop, Cursor, or Python agent pipelines via Model Context Protocol (`pip install dutymeter-mcp`).
 
 ---
 
