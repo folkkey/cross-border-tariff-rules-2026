@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>2026 Cross-Border Tariff Rules Open Dataset — EU €3/HS + UHF, US CBP MPF &amp; Japan 60% Rule</title>
-  <meta name="description" content="Open-source MIT JSON dataset, CSV catalog templates, and Python CLI helpers for 2026–2027 cross-border tariff rules: EU €3/HS flat duty + €2/€0.50 UHF, US Section 321 repeal & CBP MPF ($2.62 vs $32.71+), and Japan 60% personal retail valuation." />
+  <title>2026 Cross-Border Tariff Rules Open Dataset — Big-6 Markets (US, EU, UK, CA, AU, JP)</title>
+  <meta name="description" content="Open-source MIT JSON dataset, CSV catalog templates, and Python CLI helpers for 2026–2027 Big-6 cross-border tariff rules: US Sec 321 & CBP MPF, EU €3/HS + UHF, UK £135 VAT cliff, Canada CAD $20/$40/$150 CIRO, Australia AUD $1,000 LVIG GST, Japan 60% rule & China+1 origin comparator." />
   <link rel="canonical" href="https://folkkey.github.io/cross-border-tariff-rules-2026/" />
-  <meta property="og:title" content="2026 Cross-Border Tariff Rules Open Dataset" />
-  <meta property="og:description" content="Machine-readable JSON rulesets for EU €3/HS + €2 UHF, US Informal vs Formal CBP MPF, and Japan 60% rule — maintained by DutyMeter." />
+  <meta property="og:title" content="2026 Cross-Border Tariff Rules Open Dataset — Big-6 Markets" />
+  <meta property="og:description" content="Machine-readable JSON rulesets for US, EU-27, UK £135, Canada CIRO, Australia AUD $1,000 LVIG, Japan 60% rule & China+1 sourcing CLI — maintained by DutyMeter." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://folkkey.github.io/cross-border-tariff-rules-2026/" />
   <style>
@@ -224,19 +224,20 @@
   <header>
     <div class="container">
       <div class="badge-row">
-        <span class="badge">Release v2026.12.2</span>
+        <span class="badge">Release v2026.12.3</span>
         <span class="badge">MIT Open Data</span>
-        <span class="badge">US · EU-27 · JP · 14 HS Chapters</span>
-        <span class="badge">100% Zero-Upload Browser Tools</span>
+        <span class="badge">Big-6 Markets: US · EU-27 · UK · CA · AU · JP</span>
+        <span class="badge">14 HS Chapters · China+1 CLI</span>
       </div>
       <h1>2026 Cross-Border Tariff Rules Open Dataset</h1>
       <p class="lead">
-        Machine-readable JSON rulesets, native Shopify / WooCommerce / Etsy CSV templates, and zero-dependency Python 3 helpers modeling the 2026–2027 global de minimis and low-value parcel reform across the European Union, United States, and Japan.
+        Machine-readable JSON rulesets, native Shopify / WooCommerce / Etsy CSV templates, and zero-dependency Python 3 helpers modeling the 2026–2027 de minimis, VAT/GST, and China+1 supplier sourcing rules across the Big-6 markets: United States, European Union (27), United Kingdom, Canada, Australia, and Japan.
       </p>
       <div class="header-actions">
         <a class="btn btn-primary" href="#downloads">Download JSON &amp; CSV Templates</a>
-        <a class="btn btn-secondary" href="https://github.com/folkkey/cross-border-tariff-rules-2026" rel="noopener">View on GitHub</a>
+        <a class="btn btn-secondary" href="https://dutymeter.com/supplier-origin-tariff-comparison/" rel="noopener">Compare China+1 Origins</a>
         <a class="btn btn-secondary" href="https://dutymeter.com/bulk-csv/" rel="noopener">Open Bulk CSV Simulator</a>
+        <a class="btn btn-secondary" href="https://github.com/folkkey/cross-border-tariff-rules-2026" rel="noopener">View on GitHub</a>
       </div>
     </div>
   </header>
@@ -244,8 +245,10 @@
   <nav class="toc" aria-label="Page sections">
     <div class="container">
       <ul>
+        <li><a href="#big6-overview">Big-6 Thresholds</a></li>
         <li><a href="#eu-rules">EU €3/HS + UHF</a></li>
         <li><a href="#us-mpf">US Sec 321 &amp; MPF</a></li>
+        <li><a href="#uk-ca-au">UK · CA · AU Rules</a></li>
         <li><a href="#jp-rule">Japan 60% Rule</a></li>
         <li><a href="#live-preview">Live Calculator Preview</a></li>
         <li><a href="#downloads">JSON &amp; CSV Downloads</a></li>
@@ -255,17 +258,17 @@
   </nav>
 
   <main id="main-content" class="container">
-    <section aria-labelledby="overview-heading">
-      <h2 id="overview-heading">2026–2027 Global Low-Value Parcel Overhaul at a Glance</h2>
+    <section id="big6-overview" aria-labelledby="overview-heading">
+      <h2 id="overview-heading">Big-6 Markets 2026–2027 De Minimis &amp; Tariff Thresholds at a Glance</h2>
       <p>
         All structured rules below are published verbatim in JSON under the MIT license and power
-        <a href="https://dutymeter.com/" rel="noopener">DutyMeter</a>, a deterministic 100% browser-local landed cost and DDP margin calculator where supplier COGS never leave your device.
+        <a href="https://dutymeter.com/" rel="noopener">DutyMeter</a>, a deterministic 100% browser-local landed cost, China+1 origin comparison, and DDP margin engine where supplier COGS never leave your device.
       </p>
       <div class="kpi-grid">
         <div class="kpi">
           <div class="kpi-label">European Union (&lt;= €150)</div>
           <div class="kpi-value">€3/HS + €2.00 UHF</div>
-          <div class="kpi-sub">Reduced to <strong>€0.50 UHF</strong> when dispatched via an EU 3PL warehouse; VAT applies on CIF + Duty + UHF.</div>
+          <div class="kpi-sub">Reduced to <strong>€0.50 UHF</strong> via EU 3PL warehouse; EU-27 VAT applies on CIF + Duty + UHF.</div>
         </div>
         <div class="kpi">
           <div class="kpi-label">United States (Sec 321)</div>
@@ -273,15 +276,77 @@
           <div class="kpi-sub"><strong>$2.62</strong> automated informal MPF (&lt;= $2,500) vs <strong>$32.71–$634.62</strong> formal MPF (&gt; $2,500).</div>
         </div>
         <div class="kpi">
-          <div class="kpi-label">Japan (Personal Use)</div>
-          <div class="kpi-value">60% × Retail &lt;= ¥10k</div>
-          <div class="kpi-sub">Effective <strong>¥16,666</strong> retail ceiling — <em>excluding</em> HS 61 knitwear, HS 4202 leather bags &amp; HS 6403/6404 footwear.</div>
+          <div class="kpi-label">UK · Canada · Australia</div>
+          <div class="kpi-value">£135 · CA$20/150 · A$1k</div>
+          <div class="kpi-sub">HMRC 20% POS VAT (&lt;= £135), CBSA USMCA CA$40/150 courier cliff, and ABF 10% LVIG GST (&gt;= A$75k turnover).</div>
         </div>
         <div class="kpi">
           <div class="kpi-label">Open Dataset Coverage</div>
-          <div class="kpi-value">4 JSON · 3 CSV · 3 Scripts</div>
-          <div class="kpi-sub">27 EU Member State VAT rates, 14 core e-commerce HS chapters across 6 markets, zero runtime LLM or API lock-in.</div>
+          <div class="kpi-value">5 JSON · 3 CSV · 4 Scripts</div>
+          <div class="kpi-sub">Big-6 markets, 27 EU VAT rates, 14 HS chapters, China+1 origin CLI — zero runtime LLM or API lock-in.</div>
         </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Market</th>
+              <th>Duty De Minimis / Cliff</th>
+              <th>VAT / GST / JCT Rule</th>
+              <th>Valuation &amp; Key Border Fee</th>
+              <th>Interactive Tool</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>United States (<code>US</code>)</strong></td>
+              <td><code>$0</code> (Sec 321 suspended; repeal 2027-07-01)</td>
+              <td>0% federal VAT (state sales tax separate)</td>
+              <td><strong>FOB</strong> · $2.62 informal / $7.20 postal / 0.3464% formal (&gt; $2,500)</td>
+              <td><a href="https://dutymeter.com/us-mpf-informal-vs-formal-entry-calculator/" rel="noopener">US MPF Calculator</a></td>
+            </tr>
+            <tr>
+              <td><strong>European Union (<code>EU</code> 27)</strong></td>
+              <td><code>€3.00/HS</code> + <code>€2.00</code> UHF (&lt;= €150); TARIC MFN &gt; €150</td>
+              <td>17%–27% EU VAT on <code>CIF + Duty + UHF</code></td>
+              <td><strong>CIF</strong> · €0.50 UHF via EU 3PL warehouse</td>
+              <td><a href="https://dutymeter.com/eu-3-euro-flat-duty-multi-hs-calculator/" rel="noopener">EU €3/HS Calculator</a></td>
+            </tr>
+            <tr>
+              <td><strong>United Kingdom (<code>GB</code>)</strong></td>
+              <td><code>£135</code> intrinsic goods cliff (£0 duty &lt;= £135; UKGT MFN &gt; £135)</td>
+              <td>20% UK VAT at checkout (&lt;= £135) or border (&gt; £135); no EU IOSS</td>
+              <td><strong>CIF</strong> (&gt; £135) · ~£12 courier / £8 postal DAP fee</td>
+              <td><a href="https://dutymeter.com/uk-import-duty-vat-135-gbp-calculator/" rel="noopener">UK £135 Calculator</a></td>
+            </tr>
+            <tr>
+              <td><strong>Canada (<code>CA</code>)</strong></td>
+              <td><code>CAD $20</code> general CIRO; <code>CAD $150</code> USMCA courier (US/MX)</td>
+              <td>5% federal GST (&gt; CA$20 general / &gt; CA$40 USMCA courier); PST/HST varies</td>
+              <td><strong>FOB</strong> · Postal excluded from USMCA $40/$150 remission</td>
+              <td><a href="https://dutymeter.com/canada-import-duty-gst-calculator/" rel="noopener">Canada Duty &amp; GST</a></td>
+            </tr>
+            <tr>
+              <td><strong>Australia (<code>AU</code>)</strong></td>
+              <td><code>AUD $1,000</code> FOB duty-free; Full Import Declaration &gt; A$1,000</td>
+              <td>10% LVIG GST even &lt;= A$1,000 (AUD $75k vendor turnover threshold)</td>
+              <td>Duty on <strong>FOB</strong>, GST on <code>CIF + Duty</code> · ABF IPC &gt; A$1,000</td>
+              <td><a href="https://dutymeter.com/australia-import-duty-gst-1000-aud-calculator/" rel="noopener">Australia A$1k Tool</a></td>
+            </tr>
+            <tr>
+              <td><strong>Japan (<code>JP</code>)</strong></td>
+              <td><code>¥10,000</code> customs value (60% personal retail = ¥16,666) excl. 4 chapters</td>
+              <td>10% JCT (8% food/supplements) with 1,000/100 JPY truncation</td>
+              <td>60% personal retail or <strong>CIF</strong> commercial</td>
+              <td><a href="https://dutymeter.com/" rel="noopener">DutyMeter Main</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        Evaluating China+1 sourcing (<code>CN</code> vs <code>VN</code>, <code>IN</code>, <code>MX</code>, <code>KR</code>, <code>BD</code>) across all Big-6 destinations?
+        Run the <a href="https://dutymeter.com/supplier-origin-tariff-comparison/" rel="noopener"><strong>Supplier Origin Tariff Comparator</strong></a> in browser RAM or execute <code>python3 snippets/origin-tariff-compare.py</code> locally.
       </div>
     </section>
 
@@ -481,8 +546,55 @@
       </div>
     </section>
 
+    <section id="uk-ca-au" aria-labelledby="uk-ca-au-heading">
+      <h2 id="uk-ca-au-heading">3. United Kingdom (£135), Canada (CAD $20/$40/$150) &amp; Australia (AUD $1,000 LVIG)</h2>
+      <p>
+        Source file: <a href="https://raw.githubusercontent.com/folkkey/cross-border-tariff-rules-2026/main/data/uk-ca-au-thresholds-2026.json" rel="noopener"><code>data/uk-ca-au-thresholds-2026.json</code></a>.
+        Beyond the US and EU reforms, three English-speaking e-commerce destinations enforce sharp border cliffs that directly impact checkout tax collection and DDP margin planning:
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Jurisdiction</th>
+              <th>Threshold &amp; Trigger</th>
+              <th>Duty &amp; Tax Formula</th>
+              <th>Operational Trap to Watch</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>United Kingdom (<code>GB</code>)</strong></td>
+              <td><code>£135</code> intrinsic goods value (excluding shipping)</td>
+              <td>&lt;= £135: £0 duty + 20% VAT at checkout.<br />&gt; £135: UKGT MFN on <strong>CIF</strong> + 20% VAT on <code>CIF + Duty</code>.</td>
+              <td>Post-Brexit Great Britain does <strong>not</strong> accept EU IOSS; crossing £135 by £1 triggers full CIF duty plus ~£12 DAP courier fee.</td>
+            </tr>
+            <tr>
+              <td><strong>Canada (<code>CA</code>)</strong></td>
+              <td>General CIRO: <code>CAD $20</code>.<br />USMCA/CUSMA Courier (<code>US/MX</code>): <code>CAD $40</code> tax / <code>CAD $150</code> duty.</td>
+              <td>MFN duty on <strong>FOB</strong> goods value; 5% federal GST on <code>FOB + Duty</code> (provincial PST/HST varies up to 15%).</td>
+              <td><strong>Postal shipments</strong> from US/MX do not qualify for CAD $40/$150 USMCA remission and revert to CAD $20.</td>
+            </tr>
+            <tr>
+              <td><strong>Australia (<code>AU</code>)</strong></td>
+              <td><code>AUD $1,000</code> FOB duty cliff; <code>AUD $75,000/yr</code> overseas GST registration turnover.</td>
+              <td>&lt;= A$1,000: $0 duty + 10% LVIG GST on <code>CIF</code>.<br />&gt; A$1,000: MFN on <strong>FOB</strong> + 10% GST on <code>CIF + Duty</code> + ABF FID/IPC.</td>
+              <td>Many overseas merchants miss the 10% LVIG GST obligation below A$1,000 once Australian sales exceed A$75k/yr.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        Test exact order tiers and origin FTAs:
+        <a href="https://dutymeter.com/uk-import-duty-vat-135-gbp-calculator/" rel="noopener">UK £135 Import Duty &amp; VAT Calculator</a> ·
+        <a href="https://dutymeter.com/canada-import-duty-gst-calculator/" rel="noopener">Canada Import Duty &amp; GST Calculator</a> ·
+        <a href="https://dutymeter.com/australia-import-duty-gst-1000-aud-calculator/" rel="noopener">Australia AUD $1,000 Duty &amp; GST Calculator</a> ·
+        <a href="https://dutymeter.com/supplier-origin-tariff-comparison/" rel="noopener">China+1 Supplier Origin Comparator</a>
+      </div>
+    </section>
+
     <section id="jp-rule" aria-labelledby="jp-heading">
-      <h2 id="jp-heading">3. Japan: 60% Personal Retail Valuation &amp; ¥10,000 Exemption</h2>
+      <h2 id="jp-heading">4. Japan: 60% Personal Retail Valuation &amp; ¥10,000 Exemption</h2>
       <p>
         Source file: <a href="https://raw.githubusercontent.com/folkkey/cross-border-tariff-rules-2026/main/data/jp-2026-60-percent-rule.json" rel="noopener"><code>data/jp-2026-60-percent-rule.json</code></a>.
         Under Japan Customs Tariff Law Art. 14(18) and Guidance <code>1006_e.htm</code>, personal-use imports value goods at <strong>60% of overseas retail price</strong> (excluding freight/insurance), yielding an effective <strong>¥16,666</strong> duty- and JCT-free ceiling — <em>except</em> for four excluded textile, leather, and footwear categories. Statutory rounding truncates taxable bases down to <code>1,000 JPY</code> and final duty/JCT down to <code>100 JPY</code>.
@@ -548,7 +660,7 @@
     </section>
 
     <section id="live-preview" aria-labelledby="embed-heading">
-      <h2 id="embed-heading">4. Live Interactive Duty &amp; VAT Calculator Preview</h2>
+      <h2 id="embed-heading">5. Live Interactive Duty &amp; VAT Calculator Preview</h2>
       <p>
         Test any origin, destination, HS category, and DDP/DAP scenario right here via DutyMeter's zero-cookie, lazy-loaded embeddable widget — or generate custom Liquid/HTML embed code for your own Shopify or WooCommerce storefront at
         <a href="https://dutymeter.com/free-duty-widget/" rel="noopener">dutymeter.com/free-duty-widget/</a>.
@@ -562,7 +674,7 @@
     </section>
 
     <section id="downloads" aria-labelledby="downloads-heading">
-      <h2 id="downloads-heading">5. Open JSON Files, Platform CSV Templates &amp; Python CLI Helpers</h2>
+      <h2 id="downloads-heading">6. Open JSON Files, Platform CSV Templates &amp; Python CLI Helpers</h2>
       <p>
         All files are MIT-licensed and ready for CI pipelines, spreadsheet imports, or direct drag-and-drop into the
         <a href="https://dutymeter.com/bulk-csv/" rel="noopener">DutyMeter Bulk CSV Simulator</a> (100% browser RAM, zero server upload).
@@ -590,6 +702,12 @@
               <td>JSON</td>
               <td>US Section 321 repeal milestones, informal/postal/formal MPF, 14 US MFN rates</td>
               <td><a href="https://raw.githubusercontent.com/folkkey/cross-border-tariff-rules-2026/main/data/us-2026-section321-mpf-rules.json" rel="noopener">Raw JSON</a></td>
+            </tr>
+            <tr>
+              <td><code>uk-ca-au-thresholds-2026.json</code></td>
+              <td>JSON</td>
+              <td>UK £135 HMRC cliff, Canada CAD $20/$40/$150 CIRO/USMCA, Australia AUD $1,000 LVIG GST &amp; $75k rule</td>
+              <td><a href="https://raw.githubusercontent.com/folkkey/cross-border-tariff-rules-2026/main/data/uk-ca-au-thresholds-2026.json" rel="noopener">Raw JSON</a></td>
             </tr>
             <tr>
               <td><code>jp-2026-60-percent-rule.json</code></td>
@@ -622,6 +740,12 @@
               <td><a href="https://raw.githubusercontent.com/folkkey/cross-border-tariff-rules-2026/main/templates/etsy-listings-sample.csv" rel="noopener">Raw CSV</a></td>
             </tr>
             <tr>
+              <td><code>origin-tariff-compare.py</code></td>
+              <td>Python 3 CLI</td>
+              <td>Zero-dependency China+1 CLI comparing CN/VN/IN/MX/KR/BD sourcing into US/EU/UK/CA/AU/JP</td>
+              <td><a href="https://github.com/folkkey/cross-border-tariff-rules-2026/blob/main/snippets/origin-tariff-compare.py" rel="noopener">View Script</a></td>
+            </tr>
+            <tr>
               <td><code>eu-multi-hs-mpf-quickcheck.py</code></td>
               <td>Python 3 CLI</td>
               <td>Zero-dependency EU €3/HS + €2 vs €0.50 UHF &amp; US $2.62 vs $32.71+ MPF calculator</td>
@@ -643,23 +767,44 @@
         </table>
       </div>
 
-      <h3>Run Locally in 2 Commands (Python 3, Zero Dependencies)</h3>
+      <h3>Run Locally in 3 Commands (Python 3, Zero Dependencies)</h3>
       <pre><code>git clone https://github.com/folkkey/cross-border-tariff-rules-2026.git
 cd cross-border-tariff-rules-2026
+python3 snippets/origin-tariff-compare.py --dest US --category apparel_woven --price 45 --shipping 8 --annual-units 1000
 python3 snippets/eu-multi-hs-mpf-quickcheck.py --eu-value 95 --eu-hs-lines 3 --eu-country DE --us-fob 2550
 python3 snippets/woocommerce-csv-audit-helper.py templates/etsy-listings-sample.csv --strict</code></pre>
     </section>
 
     <section id="calculators" aria-labelledby="calc-heading">
-      <h2 id="calc-heading">6. Free Interactive 2026–2027 DutyMeter Calculators</h2>
+      <h2 id="calc-heading">7. Free Interactive 2026–2027 DutyMeter Calculators</h2>
       <p>
-        Need interactive margin simulation, multi-SKU repricing, or platform-specific DDP breakdowns? Every tool below executes deterministically inside your browser with zero account signup and zero server uploads.
+        Need interactive margin simulation, China+1 sourcing comparisons, multi-SKU repricing, or Big-6 market DDP breakdowns? Every tool below executes deterministically inside your browser with zero account signup and zero server uploads.
       </p>
       <div class="card-grid">
+        <article class="card">
+          <h3>Supplier Origin Tariff Comparator (China+1)</h3>
+          <p>Compare CN, VN, IN, MX, KR &amp; BD sourcing into US, EU, UK, CA, AU &amp; JP with Sec 301 surtax &amp; FTA CoO toggles.</p>
+          <a class="card-link" href="https://dutymeter.com/supplier-origin-tariff-comparison/" rel="noopener">Open Origin Comparator →</a>
+        </article>
         <article class="card">
           <h3>Bulk CSV Landed Cost Simulator</h3>
           <p>Drop Shopify, WooCommerce, or Etsy CSV exports (up to 10,000 SKUs) in browser RAM to detect negative DDP margins under 2026–2027 tariffs.</p>
           <a class="card-link" href="https://dutymeter.com/bulk-csv/" rel="noopener">Open /bulk-csv/ →</a>
+        </article>
+        <article class="card">
+          <h3>UK £135 Import Duty &amp; VAT Calculator</h3>
+          <p>Model HMRC &lt;= £135 checkout VAT vs &gt; £135 UK Global Tariff CIF duty, border VAT, and DAP courier clearance fees.</p>
+          <a class="card-link" href="https://dutymeter.com/uk-import-duty-vat-135-gbp-calculator/" rel="noopener">Open UK £135 Calculator →</a>
+        </article>
+        <article class="card">
+          <h3>Canada Import Duty &amp; GST Calculator</h3>
+          <p>Compare CBSA CAD $20 general CIRO vs USMCA/CUSMA CAD $40 GST &amp; CAD $150 courier duty remission and FOB tariffs.</p>
+          <a class="card-link" href="https://dutymeter.com/canada-import-duty-gst-calculator/" rel="noopener">Open Canada Duty &amp; GST →</a>
+        </article>
+        <article class="card">
+          <h3>Australia AUD $1,000 Duty &amp; GST Calculator</h3>
+          <p>Calculate ABF AUD $1,000 duty cliff, 10% LVIG GST (AUD $75k vendor threshold), and Full Import Declaration costs.</p>
+          <a class="card-link" href="https://dutymeter.com/australia-import-duty-gst-1000-aud-calculator/" rel="noopener">Open Australia A$1k Calculator →</a>
         </article>
         <article class="card">
           <h3>EU €3 Flat Duty Multi-HS Calculator</h3>
@@ -706,7 +851,7 @@ python3 snippets/woocommerce-csv-audit-helper.py templates/etsy-listings-sample.
 
     <div class="disclaimer" role="note">
       <strong>Informational Planning Disclaimer (2026–2027 Estimates):</strong>
-      This open dataset and linked calculators provide indicative base MFN, statutory flat fee, and VAT/JCT planning estimates under the MIT License. They do not constitute binding customs rulings, legal, tax, or licensed customs brokerage advice, and exclude origin-specific punitive/reciprocal/Section 301/AD/CVD surcharges unless modeled separately. Always confirm final declarations with official CBP, EU TARIC, and Japan Customs schedules.
+      This open dataset and linked calculators provide indicative base MFN, statutory flat fee, and VAT/GST/JCT planning estimates under the MIT License. They do not constitute binding customs rulings, legal, tax, or licensed customs brokerage advice, and exclude origin-specific punitive/reciprocal/Section 301/AD/CVD surcharges unless modeled separately. Always confirm final declarations with official CBP, EU TARIC, HMRC, CBSA, ABF, and Japan Customs schedules.
     </div>
   </main>
 
@@ -714,8 +859,9 @@ python3 snippets/woocommerce-csv-audit-helper.py templates/etsy-listings-sample.
     <div class="container">
       <div class="footer-links">
         <a href="https://github.com/folkkey/cross-border-tariff-rules-2026" rel="noopener">GitHub Repository</a>
-        <a href="https://github.com/folkkey/cross-border-tariff-rules-2026/releases" rel="noopener">Releases (v2026.12.2)</a>
+        <a href="https://github.com/folkkey/cross-border-tariff-rules-2026/releases/tag/v2026.12.3" rel="noopener">Release v2026.12.3</a>
         <a href="https://dutymeter.com/" rel="noopener">DutyMeter.com</a>
+        <a href="https://dutymeter.com/supplier-origin-tariff-comparison/" rel="noopener">Origin Comparator</a>
         <a href="https://dutymeter.com/bulk-csv/" rel="noopener">Bulk CSV Simulator</a>
         <a href="https://dutymeter.com/free-duty-widget/" rel="noopener">Free Duty Widget</a>
       </div>

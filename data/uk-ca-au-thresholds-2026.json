@@ -1,0 +1,146 @@
+{
+  "schema_version": "2026.12.3",
+  "dataset": "uk-ca-au-import-thresholds-2026",
+  "indicative_estimate": true,
+  "binding_customs_ruling": false,
+  "markets_covered": ["GB", "CA", "AU"],
+  "ecb_fallback_fx_rates_per_eur": {
+    "base": "EUR",
+    "date": "2026-12-04",
+    "rates": {
+      "EUR": 1.0,
+      "USD": 1.08,
+      "JPY": 164.0,
+      "GBP": 0.85,
+      "CAD": 1.5,
+      "AUD": 1.65
+    }
+  },
+  "markets": {
+    "GB": {
+      "name": "United Kingdom",
+      "iso2": "GB",
+      "currency": "GBP",
+      "customs_valuation_method": "CIF",
+      "duty_threshold_basis": "intrinsic_goods_value",
+      "duty_de_minimis_threshold_gbp": 135,
+      "vat_rates": {
+        "standard": 0.2,
+        "reduced_food": 0.0,
+        "reduced_book": 0.0,
+        "tax_label": "UK Import VAT"
+      },
+      "vat_collection_rules": {
+        "under_or_equal_135_gbp": "Exempt from UK customs duty; 20% UK VAT still applies and is collected at point of sale (checkout) for B2C overseas consignments. EU IOSS does NOT apply to Great Britain (post-Brexit).",
+        "over_135_gbp": "UK Global Tariff (UKGT) ad valorem duty applies on full CIF value; 20% UK import VAT applies on (CIF + Duty) at the border.",
+        "vat_taxable_base_formula": "CIF + Duty"
+      },
+      "default_dap_carrier_fees_gbp": {
+        "applies_when": "goods_value_gbp > 135 AND incoterm == DAP",
+        "courier": 12.0,
+        "postal": 8.0
+      },
+      "preferential_ftas_over_135": [
+        { "origin": "VN", "agreement": "UK-Vietnam FTA", "indicative_duty_rate": 0.0, "proof_required": "Origin declaration / CoO" },
+        { "origin": "KR", "agreement": "UK-Korea FTA", "indicative_duty_rate": 0.0, "proof_required": "Origin declaration" },
+        { "origin": "MX", "agreement": "UK-Mexico TCA", "indicative_duty_rate": 0.0, "proof_required": "Origin declaration / EUR.1" },
+        { "origin": "BD", "agreement": "UK DCTS (LDC)", "indicative_duty_rate": 0.0, "proof_required": "DCTS proof of origin" }
+      ],
+      "no_bilateral_goods_fta_note": "Neither the United States nor China has a bilateral goods FTA with the UK; both face standard UKGT MFN rates on consignments exceeding £135 intrinsic value.",
+      "legal_refs": [
+        "HMRC VAT and Overseas Goods Sold Directly to Customers in the UK (<= £135, effective 2021-01-01)",
+        "UK Global Tariff (UKGT)"
+      ],
+      "interactive_calculator": "https://dutymeter.com/uk-import-duty-vat-135-gbp-calculator/"
+    },
+    "CA": {
+      "name": "Canada",
+      "iso2": "CA",
+      "currency": "CAD",
+      "customs_valuation_method": "FOB",
+      "duty_threshold_basis": "fob_goods_value",
+      "general_ciro_threshold_cad": 20,
+      "usmca_cusma_courier_thresholds_cad": {
+        "eligible_origins": ["US", "MX"],
+        "required_shipping_channel": "EXPRESS_COURIER",
+        "tax_exempt_threshold_cad": 40,
+        "duty_exempt_threshold_cad": 150,
+        "postal_caveat": "International postal shipments do NOT qualify for the CAD $40/$150 USMCA/CUSMA courier remission and revert to the CAD $20 general threshold."
+      },
+      "tax_rates": {
+        "federal_gst": 0.05,
+        "reduced_food_gst": 0.0,
+        "reduced_book_gst": 0.05,
+        "tax_label": "Canada Federal GST (5% baseline)",
+        "tax_base_formula": "FOB + Duty",
+        "provincial_note": "Deterministic baseline models 5% federal GST only; provincial PST/HST varies by destination province (e.g., 13% HST in Ontario, 15% HST in Atlantic provinces, 5% GST + PST in BC/SK/MB/QC)."
+      },
+      "default_dap_carrier_fees_cad": {
+        "applies_when": "(NOT duty_exempt OR NOT tax_exempt) AND incoterm == DAP",
+        "courier": 15.0,
+        "postal": 9.95
+      },
+      "preferential_ftas": [
+        { "origin": "MX", "agreement": "CUSMA / USMCA", "indicative_duty_rate": 0.0, "proof_required": "CUSMA Certification of Origin" },
+        { "origin": "US", "agreement": "CUSMA / USMCA", "indicative_duty_rate": 0.0, "proof_required": "CUSMA Certification of Origin" },
+        { "origin": "VN", "agreement": "CPTPP", "indicative_duty_rate": 0.0, "proof_required": "CPTPP Certification of Origin" },
+        { "origin": "KR", "agreement": "CKFTA", "indicative_duty_rate": 0.0, "proof_required": "CKFTA Certificate of Origin" },
+        { "origin": "BD", "agreement": "Canada LDCT", "indicative_duty_rate": 0.0, "proof_required": "Form A / Exporter Statement" }
+      ],
+      "legal_refs": [
+        "Canada Customs Tariff",
+        "Courier Imports Remission Order (CIRO, amended 2020-07-01 under CUSMA/USMCA)"
+      ],
+      "interactive_calculator": "https://dutymeter.com/canada-import-duty-gst-calculator/"
+    },
+    "AU": {
+      "name": "Australia",
+      "iso2": "AU",
+      "currency": "AUD",
+      "customs_valuation_method": "FOB",
+      "duty_threshold_basis": "fob_goods_value",
+      "duty_de_minimis_threshold_aud": 1000,
+      "lvig_gst_rules": {
+        "effective_from": "2018-07-01",
+        "gst_rate": 0.1,
+        "applies_under_or_equal_1000_aud": true,
+        "overseas_vendor_registration_turnover_aud": 75000,
+        "tax_label": "Australia GST (10% LVIG / Import GST)",
+        "tax_base_formula": "CIF + Duty",
+        "summary": "Consignments <= AUD $1,000 FOB are exempt from customs duty and ABF Import Processing Charge (IPC), but 10% Low Value Imported Goods (LVIG) GST applies at checkout when an overseas merchant or Electronic Distribution Platform meets or exceeds AUD $75,000 in annual Australian turnover."
+      },
+      "formal_import_over_1000_aud": {
+        "declaration_type": "Full Import Declaration (FID)",
+        "duty_valuation": "FOB goods value",
+        "gst_valuation": "10% on (CIF + Duty)",
+        "additional_border_fee_note": "Consignments > AUD $1,000 require an ABF Full Import Declaration (FID) and incur ABF Import Processing Charge (IPC) plus carrier brokerage fees under DAP."
+      },
+      "default_dap_carrier_fees_aud": {
+        "applies_when": "goods_value_aud > 1000 AND incoterm == DAP",
+        "courier": 20.0
+      },
+      "preferential_ftas_over_1000": [
+        { "origin": "CN", "agreement": "ChAFTA", "indicative_duty_rate": 0.0, "proof_required": "ChAFTA Certificate / Declaration of Origin" },
+        { "origin": "VN", "agreement": "AANZFTA / CPTPP", "indicative_duty_rate": 0.0, "proof_required": "Certificate / Certification of Origin" },
+        { "origin": "IN", "agreement": "AI-ECTA", "indicative_duty_rate": 0.0, "proof_required": "AI-ECTA Certificate of Origin" },
+        { "origin": "MX", "agreement": "CPTPP", "indicative_duty_rate": 0.0, "proof_required": "CPTPP Certification of Origin" },
+        { "origin": "KR", "agreement": "KAFTA", "indicative_duty_rate": 0.0, "proof_required": "KAFTA Certificate of Origin" },
+        { "origin": "BD", "agreement": "Australia LDC", "indicative_duty_rate": 0.0, "proof_required": "LDC Declaration of Origin" },
+        { "origin": "US", "agreement": "AUSFTA", "indicative_duty_rate": 0.0, "proof_required": "AUSFTA Preference Claim" }
+      ],
+      "legal_refs": [
+        "Australian Customs Tariff Act",
+        "ATO / ABF Low Value Imported Goods (LVIG) GST Rules (effective 2018-07-01, AUD $75,000 registration threshold)"
+      ],
+      "interactive_calculator": "https://dutymeter.com/australia-import-duty-gst-1000-aud-calculator/"
+    }
+  },
+  "interactive_tools": {
+    "uk_calculator": "https://dutymeter.com/uk-import-duty-vat-135-gbp-calculator/",
+    "canada_calculator": "https://dutymeter.com/canada-import-duty-gst-calculator/",
+    "australia_calculator": "https://dutymeter.com/australia-import-duty-gst-1000-aud-calculator/",
+    "supplier_origin_comparator": "https://dutymeter.com/supplier-origin-tariff-comparison/",
+    "bulk_csv_simulator": "https://dutymeter.com/bulk-csv/"
+  },
+  "disclaimer": "INDICATIVE PLANNING ESTIMATES ONLY (indicative_estimate=true, binding_customs_ruling=false). Cross-checked against DutyMeter deterministic 2026-2027 rules (HMRC, CBSA, ABF/ATO). Excludes excise goods (alcohol/tobacco), provincial Canadian PST/HST beyond 5% federal GST, and origin-specific AD/CVD or quota surcharges. Not legal, tax, or customs brokerage advice."
+}
