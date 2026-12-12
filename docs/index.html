@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2026 Cross-Border Tariff Rules Open Dataset — EU €3/HS + UHF, US CBP MPF &amp; Japan 60% Rule</title>
+  <meta name="description" content="Open-source MIT JSON dataset, CSV catalog templates, and Python CLI helpers for 2026–2027 cross-border tariff rules: EU €3/HS flat duty + €2/€0.50 UHF, US Section 321 repeal & CBP MPF ($2.62 vs $32.71+), and Japan 60% personal retail valuation." />
+  <link rel="canonical" href="https://folkkey.github.io/cross-border-tariff-rules-2026/" />
+  <meta property="og:title" content="2026 Cross-Border Tariff Rules Open Dataset" />
+  <meta property="og:description" content="Machine-readable JSON rulesets for EU €3/HS + €2 UHF, US Informal vs Formal CBP MPF, and Japan 60% rule — maintained by DutyMeter." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://folkkey.github.io/cross-border-tariff-rules-2026/" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f4c81;
+      --accent-soft: #eff6ff;
+      --accent-hover: #0a365c;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-text: #92400e;
+      --ok-bg: #ecfdf5;
+      --ok-text: #065f46;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: 0;
+      background: var(--accent);
+      color: #fff;
+      padding: 8px 14px;
+      z-index: 100;
+    }
+    .skip-link:focus { left: 12px; top: 12px; }
+    a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+    a:hover { color: var(--accent-hover); }
+    header {
+      background: linear-gradient(135deg, #0b2545 0%, #0f4c81 100%);
+      color: #ffffff;
+      padding: 40px 20px 36px;
+      border-bottom: 1px solid #09203c;
+    }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    h1 { margin: 0 0 12px; font-size: clamp(1.75rem, 3vw, 2.35rem); line-height: 1.2; letter-spacing: -0.02em; }
+    .lead { margin: 0 0 20px; max-width: 780px; color: #dbeafe; font-size: 1.05rem; }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+    .btn-primary { background: #ffffff; color: #0b2545; }
+    .btn-primary:hover { background: #e2e8f0; color: #0b2545; }
+    .btn-secondary { background: rgba(255,255,255,0.12); color: #ffffff; border: 1px solid rgba(255,255,255,0.3); }
+    .btn-secondary:hover { background: rgba(255,255,255,0.22); color: #ffffff; }
+    nav.toc {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    nav.toc ul {
+      list-style: none;
+      margin: 0;
+      padding: 10px 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.9rem;
+    }
+    nav.toc a { text-decoration: none; font-weight: 600; color: var(--muted); }
+    nav.toc a:hover { color: var(--accent); }
+    main { padding: 32px 0 56px; }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px;
+      margin-bottom: 24px;
+    }
+    h2 { margin: 0 0 10px; font-size: 1.38rem; letter-spacing: -0.01em; color: var(--text); }
+    h3 { margin: 20px 0 8px; font-size: 1.05rem; color: var(--text); }
+    p { margin: 0 0 12px; color: var(--muted); }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 18px 0 8px;
+    }
+    .kpi {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .kpi-value { font-size: 1.35rem; font-weight: 700; color: var(--text); margin: 4px 0; }
+    .kpi-sub { font-size: 0.85rem; color: var(--muted); }
+    .table-wrap { overflow-x: auto; margin: 14px 0; border: 1px solid var(--border); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+    thead { background: #f1f5f9; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tbody tr:last-child td { border-bottom: 0; }
+    th { font-weight: 700; color: var(--text); white-space: nowrap; }
+    td code, p code {
+      font-family: var(--mono);
+      font-size: 0.86em;
+      background: #f1f5f9;
+      padding: 2px 5px;
+      border-radius: 4px;
+      color: #0f172a;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .pill-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .pill-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .callout {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 6px;
+      margin: 14px 0;
+      font-size: 0.93rem;
+      color: #1e3a5f;
+    }
+    .disclaimer {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      font-size: 0.9rem;
+      color: var(--warn-text);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card h3 { margin: 0; font-size: 1rem; }
+    .card p { margin: 0; font-size: 0.88rem; }
+    .card a.card-link { font-weight: 600; font-size: 0.88rem; }
+    .embed-frame {
+      width: 100%;
+      height: 620px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+    }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 40px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header>
+    <div class="container">
+      <div class="badge-row">
+        <span class="badge">Release v2026.12.2</span>
+        <span class="badge">MIT Open Data</span>
+        <span class="badge">US · EU-27 · JP · 14 HS Chapters</span>
+        <span class="badge">100% Zero-Upload Browser Tools</span>
+      </div>
+      <h1>2026 Cross-Border Tariff Rules Open Dataset</h1>
+      <p class="lead">
+        Machine-readable JSON rulesets, native Shopify / WooCommerce / Etsy CSV templates, and zero-dependency Python 3 helpers modeling the 2026–2027 global de minimis and low-value parcel reform across the European Union, United States, and Japan.
+      </p>
+      <div class="header-actions">
+        <a class="btn btn-primary" href="#downloads">Download JSON &amp; CSV Templates</a>
+        <a class="btn btn-secondary" href="https://github.com/folkkey/cross-border-tariff-rules-2026" rel="noopener">View on GitHub</a>
+        <a class="btn btn-secondary" href="https://dutymeter.com/bulk-csv/" rel="noopener">Open Bulk CSV Simulator</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Page sections">
+    <div class="container">
+      <ul>
+        <li><a href="#eu-rules">EU €3/HS + UHF</a></li>
+        <li><a href="#us-mpf">US Sec 321 &amp; MPF</a></li>
+        <li><a href="#jp-rule">Japan 60% Rule</a></li>
+        <li><a href="#live-preview">Live Calculator Preview</a></li>
+        <li><a href="#downloads">JSON &amp; CSV Downloads</a></li>
+        <li><a href="#calculators">Interactive Calculators</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main-content" class="container">
+    <section aria-labelledby="overview-heading">
+      <h2 id="overview-heading">2026–2027 Global Low-Value Parcel Overhaul at a Glance</h2>
+      <p>
+        All structured rules below are published verbatim in JSON under the MIT license and power
+        <a href="https://dutymeter.com/" rel="noopener">DutyMeter</a>, a deterministic 100% browser-local landed cost and DDP margin calculator where supplier COGS never leave your device.
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">European Union (&lt;= €150)</div>
+          <div class="kpi-value">€3/HS + €2.00 UHF</div>
+          <div class="kpi-sub">Reduced to <strong>€0.50 UHF</strong> when dispatched via an EU 3PL warehouse; VAT applies on CIF + Duty + UHF.</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">United States (Sec 321)</div>
+          <div class="kpi-value">$0 De Minimis</div>
+          <div class="kpi-sub"><strong>$2.62</strong> automated informal MPF (&lt;= $2,500) vs <strong>$32.71–$634.62</strong> formal MPF (&gt; $2,500).</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Japan (Personal Use)</div>
+          <div class="kpi-value">60% × Retail &lt;= ¥10k</div>
+          <div class="kpi-sub">Effective <strong>¥16,666</strong> retail ceiling — <em>excluding</em> HS 61 knitwear, HS 4202 leather bags &amp; HS 6403/6404 footwear.</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Open Dataset Coverage</div>
+          <div class="kpi-value">4 JSON · 3 CSV · 3 Scripts</div>
+          <div class="kpi-sub">27 EU Member State VAT rates, 14 core e-commerce HS chapters across 6 markets, zero runtime LLM or API lock-in.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="eu-rules" aria-labelledby="eu-heading">
+      <h2 id="eu-heading">1. European Union (EU-27): €3 Flat Duty per Distinct HS Subheading + €2 / €0.50 UHF</h2>
+      <p>
+        Source file: <a href="https://raw.githubusercontent.com/folkkey/cross-border-tariff-rules-2026/main/data/eu-2026-ioss-uhf-rules.json" rel="noopener"><code>data/eu-2026-ioss-uhf-rules.json</code></a>.
+        From <strong>July 1, 2026</strong>, the legacy €150 customs duty relief ends and is replaced by an interim <strong>€3.00 flat customs duty per distinct HS subheading</strong> in consignments with intrinsic value &lt;= €150. From <strong>November 1, 2026</strong>, the <strong>Union Handling Fee (UHF)</strong> adds <strong>€2.00</strong> per direct non-EU parcel versus <strong>€0.50</strong> for parcels fulfilled from an EU customs warehouse. Under EU VAT Directive Art. 85–86, import VAT (17%–27% across the 27 Member States) is assessed on <code>CIF + Duty + UHF</code>.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>EU Reform Milestone</th>
+              <th>Effective Date</th>
+              <th>Duty Rule (&lt;= €150 Intrinsic)</th>
+              <th>Union Handling Fee (UHF)</th>
+              <th>VAT Base Formula</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Legacy IOSS Exemption</td>
+              <td>2021-07-01</td>
+              <td>€0 customs duty (&lt;= €150)</td>
+              <td>€0.00</td>
+              <td><code>CIF</code> (via IOSS or import)</td>
+            </tr>
+            <tr>
+              <td>Interim Multi-HS Flat Duty</td>
+              <td><strong>2026-07-01</strong></td>
+              <td><strong>€3.00 × distinct HS subheadings</strong></td>
+              <td>€0.00 (until Nov 2026)</td>
+              <td><code>CIF + Flat Duty</code></td>
+            </tr>
+            <tr>
+              <td>Union Handling Fee (UHF)</td>
+              <td><strong>2026-11-01</strong></td>
+              <td><strong>€3.00 × distinct HS subheadings</strong></td>
+              <td><strong>€2.00</strong> direct / <strong>€0.50</strong> EU 3PL</td>
+              <td><code>CIF + Flat Duty + UHF</code></td>
+            </tr>
+            <tr>
+              <td>Customs Data Hub &amp; Uncapped IOSS</td>
+              <td>2028-07-01</td>
+              <td>Full TARIC ad valorem on all values</td>
+              <td>UHF continues (€2.00 / €0.50)</td>
+              <td><code>CIF + Ad Valorem Duty + UHF</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Worked Multi-HS Example (€95 Goods + €12 Shipping to Germany, 19% VAT)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Distinct HS Subheadings</th>
+              <th>Flat Duty (€3/HS)</th>
+              <th>Direct Non-EU (Duty + €2 UHF + 19% VAT)</th>
+              <th>EU 3PL Warehouse (Duty + €0.50 UHF + 19% VAT)</th>
+              <th>EU 3PL Savings / Parcel</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1 distinct HS line</td>
+              <td>€3.00</td>
+              <td>€26.28 (27.66% of goods)</td>
+              <td>€24.50 (25.79% of goods)</td>
+              <td><span class="pill pill-ok">€1.78 saved</span></td>
+            </tr>
+            <tr>
+              <td>2 distinct HS lines</td>
+              <td>€6.00</td>
+              <td>€29.85 (31.42% of goods)</td>
+              <td>€28.07 (29.55% of goods)</td>
+              <td><span class="pill pill-ok">€1.78 saved</span></td>
+            </tr>
+            <tr>
+              <td>3 distinct HS lines</td>
+              <td>€9.00</td>
+              <td>€33.42 (35.18% of goods)</td>
+              <td>€31.64 (33.31% of goods)</td>
+              <td><span class="pill pill-ok">€1.78 saved</span></td>
+            </tr>
+            <tr>
+              <td>5 distinct HS lines</td>
+              <td>€15.00</td>
+              <td>€40.56 (42.69% of goods)</td>
+              <td>€38.77 (40.81% of goods)</td>
+              <td><span class="pill pill-ok">€1.79 saved</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        Run interactive EU multi-SKU basket &amp; platform scenarios:
+        <a href="https://dutymeter.com/eu-3-euro-flat-duty-multi-hs-calculator/" rel="noopener">EU €3 Flat Duty Multi-HS Calculator</a> ·
+        <a href="https://dutymeter.com/etsy-eu-ddp-calculator/" rel="noopener">Etsy EU DDP &amp; IOSS Calculator</a> ·
+        <a href="https://dutymeter.com/woocommerce-eu-ioss-calculator/" rel="noopener">WooCommerce EU IOSS Calculator</a>
+      </div>
+    </section>
+
+    <section id="us-mpf" aria-labelledby="us-heading">
+      <h2 id="us-heading">2. United States: Section 321 Repeal ($0 De Minimis) &amp; CBP MPF Cliff ($2.62 vs $32.71+)</h2>
+      <p>
+        Source file: <a href="https://raw.githubusercontent.com/folkkey/cross-border-tariff-rules-2026/main/data/us-2026-section321-mpf-rules.json" rel="noopener"><code>data/us-2026-section321-mpf-rules.json</code></a>.
+        With Section 321 ($800) suspended globally under EO 14324 &amp; CBP IFR (2026-06-24) and permanently repealed by statute on 2027-07-01, US imports are assessed on <strong>FOB goods value</strong> (excluding international freight) plus <strong>Merchandise Processing Fee (MPF, 19 CFR § 24.23)</strong>. Crossing the <strong>$2,500</strong> formal-entry threshold triggers an immediate <strong>+$30.09</strong> MPF jump ($2.62 → $32.71 minimum).
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>US Entry Tier</th>
+              <th>FOB Value Range</th>
+              <th>MPF Formula (19 CFR § 24.23 / § 24.22(f))</th>
+              <th>Minimum / Fixed</th>
+              <th>Cap</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Informal Automated (Express / Courier)</td>
+              <td>&lt;= $2,500 FOB</td>
+              <td>Flat automated informal MPF</td>
+              <td><strong>$2.62</strong></td>
+              <td>$2.62</td>
+            </tr>
+            <tr>
+              <td>Dutiable International Postal</td>
+              <td>&lt;= $2,500 FOB (Mail)</td>
+              <td>CBP dutiable mail processing fee</td>
+              <td><strong>$7.20</strong></td>
+              <td>$7.20</td>
+            </tr>
+            <tr>
+              <td>Formal Entry (Commercial)</td>
+              <td><strong>&gt; $2,500 FOB</strong></td>
+              <td><strong>0.3464% × FOB value</strong></td>
+              <td><strong>$32.71</strong></td>
+              <td><strong>$634.62</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Key US Regulatory Milestones</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Effective Date</th>
+              <th>Authority / Citation</th>
+              <th>Operational Impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2025-05-02</td>
+              <td>Executive Order 14256</td>
+              <td>Section 321 ($800) terminated for CN/HK origin shipments.</td>
+            </tr>
+            <tr>
+              <td>2025-08-29</td>
+              <td>Executive Order 14324</td>
+              <td>Global suspension of Section 321 ($800) across all origins.</td>
+            </tr>
+            <tr>
+              <td>2026-06-24</td>
+              <td>CBP Interim Final Rule</td>
+              <td>Extends global suspension indefinitely with HTS duty + MPF collection.</td>
+            </tr>
+            <tr>
+              <td>2027-01-20</td>
+              <td>CBP IFR Postal Transition</td>
+              <td>Mandatory electronic advance HTS data &amp; ad valorem settlement on postal parcels.</td>
+            </tr>
+            <tr>
+              <td>2027-07-01</td>
+              <td>19 U.S.C. § 1321 Repeal</td>
+              <td>Permanent statutory repeal of commercial Section 321 de minimis.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        Compare exact break-even batch splits around $2,500 FOB:
+        <a href="https://dutymeter.com/us-mpf-informal-vs-formal-entry-calculator/" rel="noopener">US MPF Informal vs Formal Entry Calculator</a> ·
+        <a href="https://dutymeter.com/industries/fashion-apparel-import-duty-calculator/" rel="noopener">Fashion &amp; Apparel Import Duty Calculator</a>
+      </div>
+    </section>
+
+    <section id="jp-rule" aria-labelledby="jp-heading">
+      <h2 id="jp-heading">3. Japan: 60% Personal Retail Valuation &amp; ¥10,000 Exemption</h2>
+      <p>
+        Source file: <a href="https://raw.githubusercontent.com/folkkey/cross-border-tariff-rules-2026/main/data/jp-2026-60-percent-rule.json" rel="noopener"><code>data/jp-2026-60-percent-rule.json</code></a>.
+        Under Japan Customs Tariff Law Art. 14(18) and Guidance <code>1006_e.htm</code>, personal-use imports value goods at <strong>60% of overseas retail price</strong> (excluding freight/insurance), yielding an effective <strong>¥16,666</strong> duty- and JCT-free ceiling — <em>except</em> for four excluded textile, leather, and footwear categories. Statutory rounding truncates taxable bases down to <code>1,000 JPY</code> and final duty/JCT down to <code>100 JPY</code>.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Category / Valuation Mode</th>
+              <th>HS Prefix</th>
+              <th>Indicative JP MFN</th>
+              <th>JCT Rate</th>
+              <th>¥10,000 Exemption Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Personal-Use Standard Goods (e.g., Skincare, Electronics)</td>
+              <td>3304 / 8517</td>
+              <td>0.0%</td>
+              <td>10%</td>
+              <td><span class="pill pill-ok">Exempt &lt;= ¥16,666 retail (60% rule)</span></td>
+            </tr>
+            <tr>
+              <td>Packaged Food &amp; Dietary Supplements</td>
+              <td>2106</td>
+              <td>12.0%</td>
+              <td>8% (reduced)</td>
+              <td><span class="pill pill-ok">Exempt &lt;= ¥16,666 retail (60% rule)</span></td>
+            </tr>
+            <tr>
+              <td>Knitted / Crocheted Apparel</td>
+              <td><code>6109</code> (Ch. 61)</td>
+              <td>10.9%</td>
+              <td>10%</td>
+              <td><span class="pill pill-warn">Excluded — taxed from ¥1</span></td>
+            </tr>
+            <tr>
+              <td>Leather Bags, Handbags &amp; Wallets</td>
+              <td><code>4202</code></td>
+              <td>14.0%</td>
+              <td>10%</td>
+              <td><span class="pill pill-warn">Excluded — taxed from ¥1</span></td>
+            </tr>
+            <tr>
+              <td>Leather Footwear &amp; Boots</td>
+              <td><code>6403</code></td>
+              <td>30.0% (or ¥4,300/pr)</td>
+              <td>10%</td>
+              <td><span class="pill pill-warn">Excluded — taxed from ¥1</span></td>
+            </tr>
+            <tr>
+              <td>Textile / Synthetic Sneakers</td>
+              <td><code>6404</code></td>
+              <td>8.0%</td>
+              <td>10%</td>
+              <td><span class="pill pill-warn">Excluded — taxed from ¥1</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="live-preview" aria-labelledby="embed-heading">
+      <h2 id="embed-heading">4. Live Interactive Duty &amp; VAT Calculator Preview</h2>
+      <p>
+        Test any origin, destination, HS category, and DDP/DAP scenario right here via DutyMeter's zero-cookie, lazy-loaded embeddable widget — or generate custom Liquid/HTML embed code for your own Shopify or WooCommerce storefront at
+        <a href="https://dutymeter.com/free-duty-widget/" rel="noopener">dutymeter.com/free-duty-widget/</a>.
+      </p>
+      <iframe
+        class="embed-frame"
+        src="https://dutymeter.com/embed/?origin=CN&amp;dest=DE&amp;category=apparel_knit&amp;price=68&amp;currency=EUR&amp;incoterm=DDP&amp;theme=light"
+        title="DutyMeter 2026-2027 Cross-Border Import Duty and VAT Calculator Preview"
+        loading="lazy"
+      ></iframe>
+    </section>
+
+    <section id="downloads" aria-labelledby="downloads-heading">
+      <h2 id="downloads-heading">5. Open JSON Files, Platform CSV Templates &amp; Python CLI Helpers</h2>
+      <p>
+        All files are MIT-licensed and ready for CI pipelines, spreadsheet imports, or direct drag-and-drop into the
+        <a href="https://dutymeter.com/bulk-csv/" rel="noopener">DutyMeter Bulk CSV Simulator</a> (100% browser RAM, zero server upload).
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Asset</th>
+              <th>Format</th>
+              <th>Description</th>
+              <th>Direct Link</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>eu-2026-ioss-uhf-rules.json</code></td>
+              <td>JSON</td>
+              <td>EU €3/HS flat duty, €2.00 vs €0.50 UHF, 27 EU VAT rates, 14 TARIC MFN rates</td>
+              <td><a href="https://raw.githubusercontent.com/folkkey/cross-border-tariff-rules-2026/main/data/eu-2026-ioss-uhf-rules.json" rel="noopener">Raw JSON</a></td>
+            </tr>
+            <tr>
+              <td><code>us-2026-section321-mpf-rules.json</code></td>
+              <td>JSON</td>
+              <td>US Section 321 repeal milestones, informal/postal/formal MPF, 14 US MFN rates</td>
+              <td><a href="https://raw.githubusercontent.com/folkkey/cross-border-tariff-rules-2026/main/data/us-2026-section321-mpf-rules.json" rel="noopener">Raw JSON</a></td>
+            </tr>
+            <tr>
+              <td><code>jp-2026-60-percent-rule.json</code></td>
+              <td>JSON</td>
+              <td>Japan 60% retail valuation, ¥10,000 ceiling, rounding rules, 4 excluded chapters</td>
+              <td><a href="https://raw.githubusercontent.com/folkkey/cross-border-tariff-rules-2026/main/data/jp-2026-60-percent-rule.json" rel="noopener">Raw JSON</a></td>
+            </tr>
+            <tr>
+              <td><code>hs-chapters-indicative-2026.json</code></td>
+              <td>JSON</td>
+              <td>14 core e-commerce HS chapters across US, EU, JP, GB, CA, AU (indicative base MFN)</td>
+              <td><a href="https://raw.githubusercontent.com/folkkey/cross-border-tariff-rules-2026/main/data/hs-chapters-indicative-2026.json" rel="noopener">Raw JSON</a></td>
+            </tr>
+            <tr>
+              <td><code>shopify-products-landed-cost-sample.csv</code></td>
+              <td>CSV (12 SKUs)</td>
+              <td>Native Shopify product export with COGS, ISO-2 origin &amp; 6-digit HS codes</td>
+              <td><a href="https://raw.githubusercontent.com/folkkey/cross-border-tariff-rules-2026/main/templates/shopify-products-landed-cost-sample.csv" rel="noopener">Raw CSV</a></td>
+            </tr>
+            <tr>
+              <td><code>woocommerce-products-sample.csv</code></td>
+              <td>CSV (8 SKUs)</td>
+              <td>Native WooCommerce export (<code>Regular price</code>, <code>Categories</code>, <code>Cost</code>, <code>HS code</code>)</td>
+              <td><a href="https://raw.githubusercontent.com/folkkey/cross-border-tariff-rules-2026/main/templates/woocommerce-products-sample.csv" rel="noopener">Raw CSV</a></td>
+            </tr>
+            <tr>
+              <td><code>etsy-listings-sample.csv</code></td>
+              <td>CSV (8 SKUs)</td>
+              <td>Native Etsy listings export (<code>TITLE</code>, <code>PRICE</code>, <code>CURRENCY_CODE</code>, <code>HS_CODE</code>, <code>UNIT_COST</code>)</td>
+              <td><a href="https://raw.githubusercontent.com/folkkey/cross-border-tariff-rules-2026/main/templates/etsy-listings-sample.csv" rel="noopener">Raw CSV</a></td>
+            </tr>
+            <tr>
+              <td><code>eu-multi-hs-mpf-quickcheck.py</code></td>
+              <td>Python 3 CLI</td>
+              <td>Zero-dependency EU €3/HS + €2 vs €0.50 UHF &amp; US $2.62 vs $32.71+ MPF calculator</td>
+              <td><a href="https://github.com/folkkey/cross-border-tariff-rules-2026/blob/main/snippets/eu-multi-hs-mpf-quickcheck.py" rel="noopener">View Script</a></td>
+            </tr>
+            <tr>
+              <td><code>woocommerce-csv-audit-helper.py</code></td>
+              <td>Python 3 CLI</td>
+              <td>Local CSV readiness validator for Shopify, WooCommerce &amp; Etsy exports</td>
+              <td><a href="https://github.com/folkkey/cross-border-tariff-rules-2026/blob/main/snippets/woocommerce-csv-audit-helper.py" rel="noopener">View Script</a></td>
+            </tr>
+            <tr>
+              <td><code>shopify-2026-duty-estimator.liquid</code></td>
+              <td>Shopify Liquid</td>
+              <td>Drop-in Custom Liquid product-page duty widget snippet</td>
+              <td><a href="https://github.com/folkkey/cross-border-tariff-rules-2026/blob/main/snippets/shopify-2026-duty-estimator.liquid" rel="noopener">View Liquid</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Run Locally in 2 Commands (Python 3, Zero Dependencies)</h3>
+      <pre><code>git clone https://github.com/folkkey/cross-border-tariff-rules-2026.git
+cd cross-border-tariff-rules-2026
+python3 snippets/eu-multi-hs-mpf-quickcheck.py --eu-value 95 --eu-hs-lines 3 --eu-country DE --us-fob 2550
+python3 snippets/woocommerce-csv-audit-helper.py templates/etsy-listings-sample.csv --strict</code></pre>
+    </section>
+
+    <section id="calculators" aria-labelledby="calc-heading">
+      <h2 id="calc-heading">6. Free Interactive 2026–2027 DutyMeter Calculators</h2>
+      <p>
+        Need interactive margin simulation, multi-SKU repricing, or platform-specific DDP breakdowns? Every tool below executes deterministically inside your browser with zero account signup and zero server uploads.
+      </p>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Bulk CSV Landed Cost Simulator</h3>
+          <p>Drop Shopify, WooCommerce, or Etsy CSV exports (up to 10,000 SKUs) in browser RAM to detect negative DDP margins under 2026–2027 tariffs.</p>
+          <a class="card-link" href="https://dutymeter.com/bulk-csv/" rel="noopener">Open /bulk-csv/ →</a>
+        </article>
+        <article class="card">
+          <h3>EU €3 Flat Duty Multi-HS Calculator</h3>
+          <p>Model multi-HS parcels under €150, compare €2.00 direct vs €0.50 EU 3PL UHF, and inspect cascading EU-27 import VAT.</p>
+          <a class="card-link" href="https://dutymeter.com/eu-3-euro-flat-duty-multi-hs-calculator/" rel="noopener">Open EU Multi-HS Calculator →</a>
+        </article>
+        <article class="card">
+          <h3>US MPF Informal vs Formal Entry Calculator</h3>
+          <p>Compare $2.62 automated informal MPF, $7.20 postal fee, and the $32.71–$634.62 formal entry cliff above $2,500 FOB.</p>
+          <a class="card-link" href="https://dutymeter.com/us-mpf-informal-vs-formal-entry-calculator/" rel="noopener">Open US MPF Calculator →</a>
+        </article>
+        <article class="card">
+          <h3>Etsy EU DDP &amp; IOSS Calculator</h3>
+          <p>Calculate Etsy seller net payout, IOSS VAT, €3/HS flat duty, and €2 UHF on cross-border handmade shipments into Europe.</p>
+          <a class="card-link" href="https://dutymeter.com/etsy-eu-ddp-calculator/" rel="noopener">Open Etsy EU DDP Calculator →</a>
+        </article>
+        <article class="card">
+          <h3>WooCommerce EU IOSS Calculator</h3>
+          <p>Plan self-managed WooCommerce DDP/IOSS checkout pricing without high-margin third-party merchant-of-record lock-in.</p>
+          <a class="card-link" href="https://dutymeter.com/woocommerce-eu-ioss-calculator/" rel="noopener">Open WooCommerce EU IOSS Calculator →</a>
+        </article>
+        <article class="card">
+          <h3>Fashion &amp; Apparel Import Duty Calculator</h3>
+          <p>Benchmark HS 61 knitwear &amp; HS 62 woven apparel MFN rates across US, EU, UK, and Japan (including JP exemption traps).</p>
+          <a class="card-link" href="https://dutymeter.com/industries/fashion-apparel-import-duty-calculator/" rel="noopener">Open Fashion &amp; Apparel Calculator →</a>
+        </article>
+        <article class="card">
+          <h3>Free Storefront Duty Widget</h3>
+          <p>Embed a responsive, lazy-loaded 2026 import duty &amp; VAT estimator on Shopify (Custom Liquid), WooCommerce, or Webflow.</p>
+          <a class="card-link" href="https://dutymeter.com/free-duty-widget/" rel="noopener">Open Free Duty Widget →</a>
+        </article>
+      </div>
+    </section>
+
+    <div class="disclaimer" role="note">
+      <strong>Informational Planning Disclaimer (2026–2027 Estimates):</strong>
+      This open dataset and linked calculators provide indicative base MFN, statutory flat fee, and VAT/JCT planning estimates under the MIT License. They do not constitute binding customs rulings, legal, tax, or licensed customs brokerage advice, and exclude origin-specific punitive/reciprocal/Section 301/AD/CVD surcharges unless modeled separately. Always confirm final declarations with official CBP, EU TARIC, and Japan Customs schedules.
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://github.com/folkkey/cross-border-tariff-rules-2026" rel="noopener">GitHub Repository</a>
+        <a href="https://github.com/folkkey/cross-border-tariff-rules-2026/releases" rel="noopener">Releases (v2026.12.2)</a>
+        <a href="https://dutymeter.com/" rel="noopener">DutyMeter.com</a>
+        <a href="https://dutymeter.com/bulk-csv/" rel="noopener">Bulk CSV Simulator</a>
+        <a href="https://dutymeter.com/free-duty-widget/" rel="noopener">Free Duty Widget</a>
+      </div>
+      <div>Maintained as MIT open data by <a href="https://dutymeter.com/" rel="noopener">DutyMeter</a> · Zero cookies · Zero server-side tracking.</div>
+    </div>
+  </footer>
+</body>
+</html>

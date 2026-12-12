@@ -1,0 +1,9 @@
+ID,Type,SKU,Name,Published,Regular price,Sale price,Categories,Tags,Cost,Country of origin,HS code
+1001,simple,WC-APP-101,Organic Cotton Heavyweight Crewneck Sweatshirt,1,69.00,59.00,"Apparel > Knitwear","cotton,knitwear,sweatshirt",18.50,CN,611020
+1002,simple,WC-SHU-102,Full-Grain Leather Goodyear-Welted Ankle Boot,1,189.00,,"Footwear > Leather Boots","leather,boots,winter",56.00,PT,640391
+1003,simple,WC-SNK-103,Engineered Mesh Lightweight Road Runner Sneaker,1,115.00,99.00,"Footwear > Sneakers","running,sneakers,athletic",31.00,VN,640411
+1004,simple,WC-COS-104,Niacinamide 10% + Zinc Barrier Serum 50ml,1,39.00,,"Beauty > Skincare","serum,skincare,k-beauty",7.90,KR,330499
+1005,simple,WC-ELC-105,65W Dual-Port GaN USB-C PD Fast Charger,1,46.00,39.00,"Electronics > Chargers","usb-c,gan,travel charger",12.40,CN,850440
+1006,simple,WC-HOM-106,Enameled Cast Iron Dutch Oven 5.5 Qt,1,129.00,,"Home & Kitchen > Cookware","cookware,cast iron,kitchen",38.00,CN,732392
+1007,simple,WC-SUP-107,Marine Collagen + Electrolyte Recovery Powder 300g,1,44.00,,"Health > Supplements","collagen,supplements,wellness",12.00,JP,210690
+1008,simple,WC-SPT-108,Cork Alignment Non-Slip Yoga Mat 5mm,1,78.00,68.00,"Sporting Goods > Yoga","yoga,cork,fitness",21.50,TW,950691
