@@ -243,7 +243,7 @@
         <span class="badge">Release v2026.12.4</span>
         <span class="badge">MIT Open Data</span>
         <span class="badge">Big-6 Markets: US · EU-27 · UK · CA · AU · JP</span>
-        <span class="badge">14 HS Chapters · 340+ SKU HS Finder · MCP v1.1.0</span>
+        <span class="badge">14 HS Chapters · 340+ SKU HS Finder · Remote MCP + CI Action v1 · MCP v1.1.1</span>
       </div>
       <h1>2026 Cross-Border Tariff Rules Open Dataset</h1>
       <p class="lead">
@@ -920,6 +920,39 @@ python3 snippets/woocommerce-csv-audit-helper.py templates/etsy-listings-sample.
           <a class="card-link" href="https://dutymeter.com/dropshipping-tariff-calculator-2026/" rel="noopener">Open Dropshipping Tariff Calculator →</a>
         </article>
         <article class="card">
+          <h3>US Watch &amp; Jewelry Import Duty Calculator</h3>
+          <p>Break down multi-component HTS Chapter 91 watch duties (movement, case, strap) &amp; Chapter 71 fine jewelry tariffs + $2.62/$32.71+ CBP MPF.</p>
+          <a class="card-link" href="https://dutymeter.com/watches-jewelry-import-duty-calculator/" rel="noopener">Open Watch &amp; Jewelry Calculator →</a>
+        </article>
+        <article class="card">
+          <h3>日本語 コマーシャルインボイス作成 (Commercial Invoice PDF)</h3>
+          <p>100% browser-local Japanese Commercial Invoice &amp; DDP customs quote PDF builder with HS6, Incoterms 2026 &amp; IOSS fields.</p>
+          <a class="card-link" href="https://dutymeter.com/ja/commercial-invoice-generator/" rel="noopener">インボイス作成ツールを開く (JA) →</a>
+        </article>
+        <article class="card">
+          <h3>Handelsrechnung &amp; Zollrechnung Generator (DE PDF)</h3>
+          <p>Erstellen Sie Zoll- &amp; Handelsrechnungen (HS-Code, EORI, IOSS, EU €3/HS + €2 UHF) zu 100 % lokal im Browser ohne Daten-Upload.</p>
+          <a class="card-link" href="https://dutymeter.com/de/handelsrechnung-generator/" rel="noopener">Handelsrechnung Generator öffnen (DE) →</a>
+        </article>
+        <article class="card">
+          <h3>スニーカー・革靴 個人輸入 関税計算機 (JP HS 64)</h3>
+          <p>Model Japan 60% personal import valuation and HS 6403/6404 leather shoe exclusions (30% or ¥4,300/pair minimum specific duty).</p>
+          <a class="card-link" href="https://dutymeter.com/ja/sneakers-leather-shoes-import-duty-calculator/" rel="noopener">スニーカー・革靴 関税計算機 (JA) →</a>
+        </article>
+        <article class="card">
+          <h3>ブランドバッグ・腕時計 個人輸入 関税計算機 (JP HS 4202/91)</h3>
+          <p>Compare excluded HS 4202 leather handbags (taxed from ¥0) against 0%-duty wristwatches (10% JCT on 60% retail value).</p>
+          <a class="card-link" href="https://dutymeter.com/ja/brand-bag-watch-import-duty-calculator/" rel="noopener">バッグ・腕時計 関税計算機 (JA) →</a>
+        </article>
+        <article class="card">
+          <h3>Zero-Install Remote MCP &amp; CI Tariff Audit Action</h3>
+          <p>Connect AI agents via Streamable-HTTP (<code>api.novaerp.vn/mcp/dutymeter</code>) or gate SKU CSV PRs in GitHub Actions (<code>@v1</code>).</p>
+          <div>
+            <a class="card-link" href="https://api.novaerp.vn/mcp/dutymeter" rel="noopener">Remote MCP Endpoint →</a> ·
+            <a class="card-link" href="https://github.com/folkkey/dutymeter-tariff-audit-action" rel="noopener">GitHub Action @v1 →</a>
+          </div>
+        </article>
+        <article class="card">
           <h3>Fashion &amp; Apparel Import Duty Calculator</h3>
           <p>Benchmark HS 61 knitwear &amp; HS 62 woven apparel MFN rates across US, EU, UK, and Japan (including JP exemption traps).</p>
           <a class="card-link" href="https://dutymeter.com/industries/fashion-apparel-import-duty-calculator/" rel="noopener">Open Fashion &amp; Apparel Calculator →</a>
@@ -947,7 +980,10 @@ python3 snippets/woocommerce-csv-audit-helper.py templates/etsy-listings-sample.
         <a href="https://dutymeter.com/hs-code-chapter-finder/" rel="noopener">HS Code Finder</a>
         <a href="https://dutymeter.com/de-minimis-thresholds-2026/" rel="noopener">De Minimis 2026</a>
         <a href="https://dutymeter.com/llms.txt" rel="noopener">llms.txt</a>
-        <a href="https://pypi.org/project/dutymeter-mcp/1.1.0/" rel="noopener">dutymeter-mcp v1.1.0</a>
+        <a href="https://api.novaerp.vn/mcp/dutymeter" rel="noopener">Remote MCP (Streamable-HTTP)</a>
+        <a href="https://github.com/folkkey/dutymeter-tariff-audit-action" rel="noopener">GitHub Action @v1</a>
+        <a href="https://pypi.org/project/dutymeter-mcp/1.1.1/" rel="noopener">dutymeter-mcp v1.1.1</a>
+        <a href="https://glama.ai/mcp/connectors/io.github.folkkey/dutymeter-mcp" rel="noopener">Glama MCP Connector</a>
       </div>
       <div>Maintained as MIT open data by <a href="https://dutymeter.com/" rel="noopener">DutyMeter</a> · Zero cookies · Zero server-side tracking.</div>
     </div>
