@@ -1,0 +1,51 @@
+Rank,Category,HS6,Sample_FOB_USD,US_MFN_Pct,US_Sec301_Pct,US_Shock_Delta_USD,EU_Shock_Delta_EUR,Risk_Tier
+1,"Knitted Cotton Hoodies & Sweatshirts",6110.20,48,16.5,7.5,14.29,5.95,Extreme
+2,"Athletic Textile Sneakers",6404.11,55,20,7.5,17.9,5.95,Extreme
+3,"Leather Handbags & Crossbody Bags",4202.21,85,9,25,31.67,5.95,Extreme
+4,"Synthetic Activewear Leggings",6104.63,36,28.2,7.5,15.62,5.95,Extreme
+5,"Travel Backpacks & Nylon Totes",4202.92,42,17.6,25,20.66,5.95,Extreme
+6,"USB-C Chargers & Power Banks",8504.40,32,0,25,10.77,5.95,High
+7,"Stainless Steel Insulated Tumblers",7323.93,24,2,25,9.25,5.95,High
+8,"Auto LED Headlights & Replacement Parts",8708.99,78,2.5,25,24.22,5.95,Extreme
+9,"Leather Dress Shoes & Boots",6403.99,92,8.5,7.5,17.49,5.95,Extreme
+10,"Woven Men's Dress Shirts",6205.20,44,19.7,7.5,14.74,5.95,High
+11,"Women's Woven Linen Dresses",6204.49,62,16,7.5,17.34,5.95,High
+12,"Wireless Bluetooth Earbuds",8517.62,54,0,7.5,6.82,5.95,Moderate
+13,"Smartwatches & Fitness Trackers",8517.62,75,0,7.5,8.4,5.95,Moderate
+14,"Mechanical Keyboards & Gaming Mice",8471.60,68,0,25,19.77,5.95,High
+15,"Phone Cases (Silicone / TPU)",3926.90,14,5.3,25,7.01,5.95,High
+16,"Vitamin C Serums & Facial Oils",3304.99,38,0,25,12.27,5.95,High
+17,"Lipsticks & Color Cosmetics Bundles",3304.10,45,0,25,14.02,9.52,High
+18,"Ceramic Coffee Pour-Over & Mugs",6912.00,34,9.8,7.5,8.65,5.95,High
+19,"Cast Iron & Non-Stick Cookware",7323.99,64,3.4,25,20.95,5.95,Extreme
+20,"LED Desk & Ambient Strip Lights",9405.42,39,3.9,25,14.04,5.95,High
+21,"Fashion Jewelry & Gold-Plated Rings",7117.19,29,11,7.5,8.14,5.95,High
+22,"Quartz Analog Wristwatches",9102.11,88,6.4,7.5,15,5.95,High
+23,"Polarized Sunglasses & Eyewear",9004.10,35,2,7.5,6.1,5.95,Moderate
+24,"Cashmere & Wool Winter Sweaters",6110.11,95,16,7.5,25.1,5.95,Extreme
+25,"Swimwear & Resort Cover-Ups",6112.41,42,24.9,7.5,16.38,5.95,Extreme
+26,"Cotton Bedding & Duvet Covers",6302.21,74,11.4,7.5,16.76,5.95,High
+27,"Yoga Mats & Resistance Bands",9506.91,36,4.6,7.5,7.13,5.95,Moderate
+28,"Cycling Helmets & Bike Accessories",6506.10,58,0,25,17.27,5.95,High
+29,"Camping Tents & Sleeping Bags",6306.22,115,8.8,7.5,21.52,5.95,Extreme
+30,"Pet Harnesses, Leashes & Collars",4201.00,26,2.4,25,9.89,5.95,High
+31,"Orthopedic Dog & Cat Beds",9404.90,52,6,7.5,9.79,5.95,High
+32,"Dietary Supplements & Collagen Powders",2106.90,44,6.4,7.5,8.89,5.35,High
+33,"Wooden Montessori Toys & Puzzles",9503.00,32,0,0,2.77,5.95,Moderate
+34,"Plush Collectible Toys & Figurines",9503.00,28,0,0,2.77,5.95,Moderate
+35,"Portable Espresso Makers & Grinders",8516.71,79,3.7,25,25.44,5.95,Extreme
+36,"Handheld Garment Steamers",8516.79,46,3.9,25,16.06,5.95,High
+37,"Air Purifier Replacement HEPA Filters",8421.39,34,0,25,11.27,5.95,High
+38,"Smart Home Wi-Fi Security Cameras",8525.89,65,0,7.5,7.65,5.95,Moderate
+39,"Hair Dryers & Ceramic Curling Irons",8516.31,59,3.9,25,19.82,5.95,High
+40,"Silicone Baby Feeding & Teething Sets",3924.10,27,3.4,7.5,5.72,9.52,Moderate
+41,"Aluminum Laptop Stands & Desk Hubs",7616.99,45,2.5,25,15.15,5.95,High
+42,"Stainless Steel Chef Knives & Sets",8211.92,62,4.4,25,21,5.95,Extreme
+43,"Microfiber Hair Towels & Bathrobes",6302.60,31,9.1,7.5,7.92,5.95,Moderate
+44,"Scented Soy Candles & Diffusers",3406.00,28,0,25,9.77,5.95,High
+45,"Leather Wallets & Cardholders",4202.31,39,8,25,15.64,5.95,High
+46,"Baseball Caps & Knit Beanies",6505.00,22,7.5,25,9.92,5.95,High
+47,"Compression Running Socks (3-Pack)",6115.96,24,18.8,7.5,9.08,5.95,High
+48,"Ergonomic Office Seat Cushions",9404.90,49,6,7.5,9.39,5.95,High
+49,"Portable Tripod & Ring Light Kits",9620.00,41,3.9,25,14.62,5.95,High
+50,"Hardcover Art & Coffee-Table Books",4901.99,38,0,0,2.77,5.35,Moderate
